@@ -1,0 +1,91 @@
+{
+  "modules": [
+    {
+      "model": "M460",
+      "name": "M460 Input & Bus Assign Strip",
+      "foot": "M460 INPUT",
+      "does": "MIC/LINE PREAMP, HPF, PAN, FADER AND BUS/AUX/FB/IFB ROUTING",
+      "view": "m460-router",
+      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460-Input-Module", "path": "" },
+      "from": "M460",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PICK M460, M460A or M460M at the variant key.",
+        "PICK OFF, MIC, -20 PAD or LINE and set GAIN.",
+        "PUSH BUS, AUX, FB or IFB keys to route this channel.",
+        "SLIDE the fader and push ON to send to air."
+      ]
+    },
+    {
+      "model": "M460A",
+      "name": "M460A Production Input Strip",
+      "foot": "M460A INPUT",
+      "does": "INPUT PREAMP WITH 3-BAND EQUALIZER AND STEREO BUS ROUTING",
+      "view": "m460-router",
+      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module", "path": "" },
+      "from": "M460A",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH EQ IN to engage the 3-band Ward-Beck equalizer.",
+        "TURN LF, MF and HF knobs to shape the voice.",
+        "ASSIGN to PGM, SUB 1-4, AUX 1-4, FB 1-2 or IFB 1-2."
+      ]
+    },
+    {
+      "model": "M460M",
+      "name": "M460M Input & Equalizer Module",
+      "foot": "M460M INPUT/EQ",
+      "does": "4-110 PREAMP, 40-250 HZ HPF, 4-BAND 4-126 EQ AND SR DIRECT OUT",
+      "view": "m460-router",
+      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module", "path": "" },
+      "from": "M460M",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "TURN HPF clockwise from OFF for 40 to 250 Hz rolloff.",
+        "PUSH EQ INSERT for the 4-band 4-126 equalizer network.",
+        "PUSH SR OUT to tap the sound reinforcement direct output."
+      ]
+    },
+    {
+      "model": "M460-MX",
+      "name": "M460 Crosspoint Router Matrix",
+      "foot": "ROUTER MATRIX",
+      "does": "8-INPUT CROSSPOINT MATRIX TO BUSES, AUXES, FOLDBACK AND IFB",
+      "view": "m460-router",
+      "archive": null,
+      "from": "M460",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/router-matrix.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH any crosspoint key to route a channel to a bus, aux, FB or IFB.",
+        "WATCH the matching switch light on the M460 channel strip.",
+        "USE presets (BROADCAST, MIX-MINUS, 1:1) or snapshots A-D."
+      ]
+    },
+    {
+      "model": "M460-BUS",
+      "name": "M460 Bus, Aux, Foldback & IFB Master",
+      "foot": "BUS & IFB MASTER",
+      "does": "MASTER OUTPUTS, METERS, IFB INTERRUPT TALKBACK AND TAP OUTPUT MAP",
+      "view": "m460-router",
+      "archive": null,
+      "from": "M460",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/master-buses.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "SET master levels for PGM, SUB 1-4, AUX 1-4, FB 1-2 and IFB 1-2.",
+        "PUSH or HOLD TALK on IFB 1 or IFB 2 to duck program and speak to talent.",
+        "PUSH AFL on any destination to listen on the monitor bus.",
+        "PICK RTR 1-12 to mirror any bus live into the Audio Tap router."
+      ]
+    }
+  ]
+}

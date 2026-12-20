@@ -1,0 +1,15 @@
+{
+  "name": "m460-router.wbsps.ca",
+  "version": "1.0.0",
+  "description": "Standalone Ward-Beck M460 / M460A / M460M Broadcast Console & Crosspoint Router alternative (Buses, Aux Sends, Foldback, and IFB)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "dev": "../node_modules/.bin/vite",
+    "build": "../node_modules/.bin/vite build",
+    "preview": "../node_modules/.bin/vite preview",
+    "typecheck": "../node_modules/.bin/tsc --noEmit",
+    "test": "node --test test/m460-router.test.mjs"
+  }
+}

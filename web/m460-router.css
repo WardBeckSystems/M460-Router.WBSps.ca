@@ -1,0 +1,1232 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* ============================================================================
+   Ward-Beck M460 Standalone Console & Crosspoint Router
+   Hardware palette modelled after authentic Ward-Beck M460 console modules:
+   - Charcoal anodized faceplates with brushed aluminium divider rails
+   - White & amber/yellow rectangular backlit router/bus-assign keys
+   - Black fluted Elma knobs with red, white, grey, amber, and blue caps
+   - Cream-faced analog VU meters and Penny & Giles linear faders
+   ============================================================================ */
+
+:root {
+  --m460-bg: #0b0d10;
+  --m460-plate: linear-gradient(90deg, #32363b 0%, #272b30 8%, #212428 92%, #191c20 100%);
+  --m460-plate-dark: linear-gradient(180deg, #1d2024 0%, #15181c 100%);
+  --m460-rail: linear-gradient(180deg, #f2f4f6 0%, #c7cdd3 48%, #8f969e 55%, #dfe3e7 100%);
+  --m460-rail-v: linear-gradient(90deg, #e7eaed 0%, #bfc5cb 45%, #8c939b 55%, #d6dbe0 100%);
+  --m460-ink: #ebeff3;
+  --m460-ink-dim: #9aa3ad;
+  --m460-line: #0c0e11;
+  --m460-edge: #3d434a;
+  --m460-red: #d93218;
+  --m460-amber: #f2be1a;
+  --m460-green: #2cc96b;
+  --m460-blue: #3b82f6;
+  --m460-white-key: #f5f6f7;
+  --m460-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --m460-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--m460-bg);
+  color: var(--m460-ink);
+  font-family: var(--m460-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.m460-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #171b20 0%, #0b0d10 65%);
+}
+
+/* ---- Top Console Header Rail ---- */
+.m460-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #25292f 0%, #171a1e 100%);
+  border-bottom: 3px solid #c9cfd5;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+}
+
+.m460-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m460-logo-badge {
+  padding: 4px 10px;
+  border: 2px solid #e6eaee;
+  border-radius: 6px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  font-size: 14px;
+  color: #ffffff;
+  background: #14171a;
+}
+
+.m460-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.m460-brand-sub {
+  font-size: 11px;
+  color: var(--m460-ink-dim);
+  letter-spacing: 0.4px;
+}
+
+.m460-topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.m460-segmented {
+  display: inline-flex;
+  border: 1px solid #0b0d10;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #14171b;
+}
+
+.m460-segmented button {
+  border: 0;
+  border-right: 1px solid #2b3036;
+  background: transparent;
+  color: var(--m460-ink-dim);
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.m460-segmented button:last-child {
+  border-right: 0;
+}
+
+.m460-segmented button.active {
+  background: #e9edf1;
+  color: #111418;
+}
+
+.m460-power-btn {
+  padding: 6px 12px;
+  border: 1px solid #090b0d;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3a3f46 0%, #24282d 100%);
+  color: #dbe1e7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.m460-power-btn.lit {
+  background: linear-gradient(180deg, #3de080 0%, #1c9c50 100%);
+  color: #07190e;
+  box-shadow: 0 0 12px rgba(44, 201, 107, 0.55);
+}
+
+.m460-tap-input {
+  width: 170px;
+  padding: 5px 8px;
+  border: 1px solid #3c424a;
+  border-radius: 3px;
+  background: #0d1013;
+  color: #ff6655;
+  font-family: var(--m460-mono);
+  font-size: 11px;
+}
+
+.m460-tap-pill {
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid #30363d;
+  background: #121519;
+  color: var(--m460-ink-dim);
+  font-family: var(--m460-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.m460-tap-pill.online {
+  border-color: var(--m460-green);
+  color: var(--m460-green);
+}
+
+/* ---- Main Workspace ---- */
+.m460-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+}
+
+.m460-console-bay {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(156px, 1fr));
+  gap: 0;
+  overflow-x: auto;
+  border: 2px solid #090b0d;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  background: #101215;
+}
+
+.m460-router-bay {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 1320px) {
+  .m460-router-bay {
+    grid-template-columns: 1fr;
+  }
+}
+
+.m460-shell[data-view='console'] .m460-router-bay {
+  display: none;
+}
+
+.m460-shell[data-view='router'] .m460-console-bay {
+  display: none;
+}
+
+/* ---- Shared Module Frame & Hardware Details ---- */
+.m460-strip,
+.m460-panel {
+  position: relative;
+  background: var(--m460-plate);
+  border-right: 2px solid #bfc5cb;
+  border-left: 1px solid #0d0f12;
+  color: var(--m460-ink);
+}
+
+.m460-strip:last-child {
+  border-right: 0;
+}
+
+.m460-panel {
+  border: 1px solid #0c0e11;
+  border-left: 3px solid #cfd5db;
+  border-right: 3px solid #cfd5db;
+  border-radius: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.m460-module-head,
+.m460-module-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #2d3137 0%, #1d2024 100%);
+  border-bottom: 1px solid var(--m460-line);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e4e9ee;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.m460-module-foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--m460-line);
+  margin-top: auto;
+}
+
+.m460-screw {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5a6169, #1b1e22 70%);
+  border: 1px solid #0b0d10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  position: relative;
+}
+
+.m460-screw::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 4px;
+  height: 1.5px;
+  background: #0a0c0e;
+  transform: rotate(-28deg);
+}
+
+.m460-aluminium-rail {
+  height: 5px;
+  background: var(--m460-rail);
+  border-top: 1px solid #0e1013;
+  border-bottom: 1px solid #0e1013;
+}
+
+/* ---- Upper Rectangular Backlit Bus/Aux/FB/IFB Assign Bank (from reference photo) ---- */
+.m460-assign-bank {
+  padding-bottom: 7px;
+  background: linear-gradient(180deg, #23262b 0%, #1a1d21 100%);
+}
+
+.m460-bank-section-label {
+  padding: 4px 6px 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--m460-ink-dim);
+  text-align: center;
+}
+
+.m460-rect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  padding: 2px 6px;
+}
+
+.m460-rect-grid-bus .m460-rect-key:first-child {
+  grid-column: span 2;
+}
+
+.m460-rect-key {
+  position: relative;
+  height: 19px;
+  border: 1.5px solid #0a0c0e;
+  border-radius: 2px;
+  padding: 0 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 90ms ease, box-shadow 90ms ease;
+}
+
+.m460-rect-white {
+  background: linear-gradient(180deg, #4b4f54 0%, #31353a 100%);
+  color: #cfd5dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.m460-rect-white.lit {
+  background: linear-gradient(180deg, #ffffff 0%, #dde2e7 100%);
+  color: #101216;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55), inset 0 1px 0 #ffffff;
+}
+
+.m460-rect-yellow {
+  background: linear-gradient(180deg, #4a4326 0%, #2f2a17 100%);
+  color: #d6c88a;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 140, 0.14);
+}
+
+.m460-rect-yellow.lit {
+  background: linear-gradient(180deg, #ffe24a 0%, #e4ac0e 100%);
+  color: #161100;
+  box-shadow: 0 0 9px rgba(242, 190, 26, 0.65), inset 0 1px 0 #fff4a6;
+}
+
+.m460-rect-key:hover {
+  filter: brightness(1.12);
+}
+
+/* ---- Lower M460 / M460A / M460M Input Strip ---- */
+.m460-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.m460-input-module {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+  padding-bottom: 0;
+}
+
+.m460-model-tag {
+  color: #ffd35c;
+}
+
+.m460-variant-bar,
+.m460-mode-bar {
+  display: grid;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.m460-variant-bar {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.m460-mode-bar {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+}
+
+.m460-variant-key,
+.m460-mode-key {
+  border: 1px solid #0d0f12;
+  border-radius: 2px;
+  background: #171a1e;
+  color: #9ba4ae;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 3px 1px;
+  cursor: pointer;
+}
+
+.m460-variant-key.active {
+  background: #e5b800;
+  color: #151100;
+}
+
+.m460-mode-key.active {
+  background: #dce2e8;
+  color: #111418;
+}
+
+.m460-strip-block {
+  margin: 0 6px;
+  padding: 5px;
+  background: var(--m460-plate-dark);
+  border: 1px solid var(--m460-line);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m460-eq-slot {
+  min-height: 158px;
+}
+
+.m460-eq-blank {
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+}
+
+.m460-block-note {
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  color: var(--m460-ink-dim);
+}
+
+.m460-block-title {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #cdd4dc;
+  text-transform: uppercase;
+}
+
+.m460-block-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.m460-dot-select {
+  width: 100%;
+  background: #0d090a;
+  color: #ff5d47;
+  border: 1px solid #2b2224;
+  border-radius: 2px;
+  padding: 3px 4px;
+  font-family: var(--m460-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.m460-preamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.m460-preamp-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.m460-round-cluster {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Small round Ward-Beck grey/white pushbuttons */
+.m460-round-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #0b0d10;
+  background: radial-gradient(circle at 35% 30%, #cfd4da, #8c939b 75%);
+  color: #13161a;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.m460-round-key.lit-green {
+  background: radial-gradient(circle at 35% 30%, #7ff5ae, #1fb85b 75%);
+  color: #061c0f;
+  box-shadow: 0 0 8px rgba(44, 201, 107, 0.7);
+}
+
+.m460-round-key.lit-amber {
+  background: radial-gradient(circle at 35% 30%, #fff08c, #e5ad09 75%);
+  color: #1c1300;
+  box-shadow: 0 0 8px rgba(242, 190, 26, 0.7);
+}
+
+.m460-knob-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  justify-items: center;
+}
+
+.m460-send-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.m460-send-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.m460-mini-pill {
+  border: 1px solid #0b0d10;
+  border-radius: 2px;
+  background: #23272c;
+  color: #9ba4ae;
+  font-size: 7.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+
+.m460-mini-pill.lit {
+  background: #f2be1a;
+  color: #181200;
+}
+
+.m460-pan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.m460-dimmed {
+  opacity: 0.45;
+}
+
+/* ---- Fluted Elma Rotary Knobs ---- */
+.m460-knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: ns-resize;
+  user-select: none;
+  outline: none;
+}
+
+.m460-knob:focus-visible .m460-knob-skirt {
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+}
+
+.m460-knob-dial {
+  width: 44px;
+  height: 44px;
+}
+
+.m460-knob-small .m460-knob-dial {
+  width: 34px;
+  height: 34px;
+}
+
+.m460-knob-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.m460-knob-skirt {
+  fill: #121519;
+  stroke: #4c535c;
+  stroke-width: 1;
+}
+
+.m460-knob-rotor {
+  transform-origin: 0 0;
+}
+
+.m460-knob-body {
+  fill: #1b1e23;
+  stroke: #090b0d;
+  stroke-width: 1.4;
+}
+
+.m460-cap-red {
+  fill: #d93218;
+}
+
+.m460-cap-white {
+  fill: #e8ecf0;
+}
+
+.m460-cap-grey {
+  fill: #9ba3ac;
+}
+
+.m460-cap-amber {
+  fill: #e8b314;
+}
+
+.m460-cap-blue {
+  fill: #3b82f6;
+}
+
+.m460-knob-pointer {
+  stroke: #ffffff;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.m460-knob-label {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #dce2e8;
+}
+
+.m460-knob-readout {
+  font-family: var(--m460-mono);
+  font-size: 8px;
+  color: #9ba4ae;
+}
+
+/* ---- Cream-Faced Analog VU Meter ---- */
+.m460-meter-slot {
+  padding: 0 6px;
+}
+
+.m460-vu {
+  position: relative;
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.m460-vu-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.m460-vu-bezel {
+  fill: #111316;
+  stroke: #3f464e;
+  stroke-width: 1.2;
+}
+
+.m460-vu-face {
+  fill: #f6e7bc;
+}
+
+.m460-vu-scale {
+  stroke: #1b160d;
+  stroke-width: 1.5;
+}
+
+.m460-vu-scale-red {
+  stroke: #c82814;
+  stroke-width: 2.2;
+}
+
+.m460-vu-tick {
+  fill: #1c160d;
+  font-size: 6.5px;
+  font-weight: 700;
+}
+
+.m460-vu-tick-red {
+  fill: #c82814;
+  font-size: 6.8px;
+  font-weight: 800;
+}
+
+.m460-vu-caption {
+  fill: #3a301e;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.m460-vu-needle-group {
+  transform-origin: 55px 58px;
+  transition: transform 65ms linear;
+}
+
+.m460-vu-needle {
+  stroke: #c82814;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.m460-vu-pivot {
+  fill: #15171a;
+}
+
+.m460-vu-peak-lamp {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #401410;
+  border: 1px solid #160a08;
+}
+
+.m460-vu-peak-lamp.lit {
+  background: #ff2b1a;
+  box-shadow: 0 0 7px #ff2b1a;
+}
+
+/* ---- Penny & Giles Vertical Fader ---- */
+.m460-fader-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 6px;
+}
+
+.m460-fader-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 112px;
+  font-family: var(--m460-mono);
+  font-size: 7.5px;
+  color: #9ba4ae;
+  text-align: right;
+}
+
+.m460-fader-track-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.m460-fader-input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 114px;
+  accent-color: #d6dce2;
+  cursor: ns-resize;
+  background: #0d0f12;
+  border-radius: 3px;
+}
+
+.m460-fader-readout {
+  font-family: var(--m460-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #e6eaee;
+}
+
+/* ---- Cue, Solo, Channel ON & Scribble Masking Tape ---- */
+.m460-transport-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.m460-cue-key {
+  border: 1px solid #0b0d10;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #32373d 0%, #202429 100%);
+  color: #c2cad3;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 5px 2px;
+  cursor: pointer;
+}
+
+.m460-cue-key.lit-amber {
+  background: linear-gradient(180deg, #ffe04b 0%, #dca30c 100%);
+  color: #161100;
+  box-shadow: 0 0 8px rgba(242, 190, 26, 0.55);
+}
+
+.m460-cue-key.lit-blue {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.55);
+}
+
+.m460-cue-key.lit-red {
+  background: linear-gradient(180deg, #f87171 0%, #c81e1e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(217, 50, 24, 0.55);
+}
+
+.m460-chon-key {
+  margin: 0 6px;
+  padding: 8px 4px;
+  border: 1.5px solid #090b0d;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3f2220 0%, #281514 100%);
+  color: #c99a95;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.m460-chon-key.lit {
+  background: linear-gradient(180deg, #ff4d36 0%, #c82210 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 77, 54, 0.65);
+}
+
+.m460-scribble-tape {
+  margin: 0 6px 4px;
+  padding: 4px 5px;
+  border: 1px solid #96896c;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #f3e9cc 0%, #e4d5aa 100%);
+  color: #1f1b14;
+  font-family: var(--m460-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* ---- M460-MX Crosspoint Router Matrix ---- */
+.m460-matrix-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #171a1f;
+  border-bottom: 1px solid var(--m460-line);
+}
+
+.m460-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.m460-toolbar-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--m460-ink-dim);
+  margin-right: 3px;
+}
+
+.m460-toolbar-key {
+  border: 1px solid #0b0d10;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #343940 0%, #22262b 100%);
+  color: #dce2e8;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.m460-toolbar-key:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.m460-toolbar-key.lit-amber {
+  background: linear-gradient(180deg, #ffe24a 0%, #dea40a 100%);
+  color: #171200;
+}
+
+.m460-toolbar-key.lit-red {
+  background: linear-gradient(180deg, #ff543c 0%, #c82210 100%);
+  color: #ffffff;
+}
+
+.m460-snap-pair {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.m460-toolbar-mini {
+  border: 1px solid #0b0d10;
+  border-radius: 2px;
+  background: #1e2227;
+  color: #9ba4ae;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 5px 5px;
+  cursor: pointer;
+}
+
+.m460-dot-counter {
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: #0d090a;
+  border: 1px solid #2c2022;
+  color: #ff5d47;
+  font-family: var(--m460-mono);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.m460-matrix-wrap {
+  overflow-x: auto;
+  padding: 8px;
+}
+
+.m460-mx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.m460-mx-corner,
+.m460-mx-colhead {
+  padding: 5px 3px;
+  border: 1px solid #0d0f12;
+  background: #1a1e23;
+  text-align: center;
+}
+
+.m460-mx-col-short {
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.m460-mx-col-group {
+  font-size: 7px;
+  color: var(--m460-ink-dim);
+  letter-spacing: 0.5px;
+}
+
+.m460-accent-program { border-top: 3px solid var(--m460-red); }
+.m460-accent-bus { border-top: 3px solid #e6eaee; }
+.m460-accent-auxiliary { border-top: 3px solid var(--m460-amber); }
+.m460-accent-foldback { border-top: 3px solid var(--m460-blue); }
+.m460-accent-interruptible { border-top: 3px solid #f97316; }
+
+.m460-mx-colhead.is-muted {
+  opacity: 0.45;
+}
+
+.m460-mx-colhead.is-interrupt {
+  background: #471c10;
+}
+
+.m460-mx-rowhead {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid #0d0f12;
+  background: #1c2026;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.m460-mx-signal-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #233328;
+  border: 1px solid #0c100d;
+  flex-shrink: 0;
+}
+
+.m460-mx-signal-led.lit {
+  background: var(--m460-green);
+  box-shadow: 0 0 6px var(--m460-green);
+}
+
+.m460-mx-chnum {
+  font-weight: 800;
+  color: #cbd3dc;
+}
+
+.m460-mx-chname {
+  font-family: var(--m460-mono);
+  font-weight: 700;
+  color: #f3e4b4;
+}
+
+.m460-mx-chvar {
+  margin-left: auto;
+  font-size: 8px;
+  color: #8f99a3;
+}
+
+.m460-mx-cell {
+  border: 1px solid #0d0f12;
+  padding: 3px;
+  text-align: center;
+  background: #14171b;
+}
+
+.m460-xpt-key {
+  width: 100%;
+  min-width: 34px;
+  height: 26px;
+  border: 1px solid #0a0c0e;
+  border-radius: 2px;
+  background: #24282e;
+  color: #7c858f;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.m460-xpt-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #111316;
+}
+
+.m460-xpt-white.lit {
+  background: linear-gradient(180deg, #ffffff 0%, #dce2e8 100%);
+  color: #111418;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.45);
+}
+
+.m460-xpt-white.lit .m460-xpt-led {
+  background: var(--m460-red);
+}
+
+.m460-xpt-yellow.lit {
+  background: linear-gradient(180deg, #ffe24a 0%, #e1a80a 100%);
+  color: #171200;
+  box-shadow: 0 0 8px rgba(242, 190, 26, 0.55);
+}
+
+.m460-xpt-yellow.lit .m460-xpt-led {
+  background: #161100;
+}
+
+/* ---- M460-BUS Master Output & IFB Talkback Module ---- */
+.m460-control-room-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #171a1f;
+  border-bottom: 1px solid var(--m460-line);
+}
+
+.m460-cr-meter-box {
+  width: 155px;
+}
+
+.m460-cr-status {
+  margin-top: 3px;
+  text-align: center;
+  font-family: var(--m460-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffd35c;
+}
+
+.m460-cr-knobs {
+  display: flex;
+  gap: 10px;
+}
+
+.m460-cr-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m460-dest-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.m460-group-heading {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #cfd6de;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #30363e;
+  padding-bottom: 3px;
+}
+
+.m460-dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 7px;
+}
+
+.m460-dest-card {
+  padding: 6px;
+  border-radius: 3px;
+  border: 1px solid #0b0d10;
+  background: var(--m460-plate-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m460-dest-card.is-muted {
+  opacity: 0.62;
+}
+
+.m460-dest-card.is-interrupt {
+  border-color: #ff543c;
+  box-shadow: 0 0 12px rgba(255, 84, 60, 0.45);
+}
+
+.m460-dest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.m460-dest-count {
+  font-family: var(--m460-mono);
+  font-size: 8.5px;
+  color: #9ba4ae;
+}
+
+.m460-dest-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.m460-dest-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.m460-rtr-select {
+  width: 100%;
+  background: #0d1013;
+  color: #dce2e8;
+  border: 1px solid #30363d;
+  border-radius: 2px;
+  font-family: var(--m460-mono);
+  font-size: 8.5px;
+  padding: 2px;
+}
+
+.m460-ifb-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #2b3037;
+}
+
+.m460-talk-key {
+  width: 100%;
+  padding: 6px 4px;
+  border: 1px solid #0b0d10;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4b3119 0%, #301f0f 100%);
+  color: #f6c98e;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+
+.m460-talk-key.lit {
+  background: linear-gradient(180deg, #ff5b36 0%, #c82210 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 91, 54, 0.7);
+}
+
+.m460-dim-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
