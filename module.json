@@ -6,16 +6,17 @@
       "foot": "M460 INPUT",
       "does": "MIC/LINE PREAMP, HPF, PAN, FADER AND BUS/AUX/FB/IFB ROUTING",
       "view": "m460-router",
-      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460-Input-Module", "path": "" },
-      "from": "M460",
+      "archive": "M460",
+      "from": null,
       "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
       "engine": { "plugin": "router", "device": "rtr*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PICK M460, M460A or M460M at the variant key.",
-        "PICK OFF, MIC, -20 PAD or LINE and set GAIN.",
-        "PUSH BUS, AUX, FB or IFB keys to route this channel.",
-        "SLIDE the fader and push ON to send to air."
+        "PICK MIC or LINE at the input.",
+        "TURN SENS for a healthy level.",
+        "PUSH a BUS ASSIGN key to route.",
+        "PUSH ON and raise the fader.",
+        "WATCH the meter needle swing."
       ]
     },
     {
@@ -24,15 +25,16 @@
       "foot": "M460A INPUT",
       "does": "INPUT PREAMP WITH 3-BAND EQUALIZER AND STEREO BUS ROUTING",
       "view": "m460-router",
-      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module", "path": "" },
-      "from": "M460A",
+      "archive": "M460A",
+      "from": null,
       "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
       "engine": { "plugin": "router", "device": "rtr*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH EQ IN to engage the 3-band Ward-Beck equalizer.",
-        "TURN LF, MF and HF knobs to shape the voice.",
-        "ASSIGN to PGM, SUB 1-4, AUX 1-4, FB 1-2 or IFB 1-2."
+        "PUSH IN to engage the equalizer.",
+        "TURN LF, MF and HF to shape.",
+        "PUSH PGM or SUB 1 to assign.",
+        "LISTEN to the voice on PGM."
       ]
     },
     {
@@ -41,15 +43,16 @@
       "foot": "M460M INPUT/EQ",
       "does": "4-110 PREAMP, 40-250 HZ HPF, 4-BAND 4-126 EQ AND SR DIRECT OUT",
       "view": "m460-router",
-      "archive": { "repo": "WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module", "path": "" },
-      "from": "M460M",
+      "archive": "M460M",
+      "from": null,
       "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
       "engine": { "plugin": "router", "device": "rtr*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "TURN HPF clockwise from OFF for 40 to 250 Hz rolloff.",
-        "PUSH EQ INSERT for the 4-band 4-126 equalizer network.",
-        "PUSH SR OUT to tap the sound reinforcement direct output."
+        "TURN HPF from OFF to roll off lows.",
+        "PUSH IN for the 4-band equalizer.",
+        "PUSH SR for the direct output.",
+        "LISTEN as the low rumble falls away."
       ]
     },
     {
@@ -64,9 +67,10 @@
       "engine": { "plugin": "router", "device": "rtr*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH any crosspoint key to route a channel to a bus, aux, FB or IFB.",
-        "WATCH the matching switch light on the M460 channel strip.",
-        "USE presets (BROADCAST, MIX-MINUS, 1:1) or snapshots A-D."
+        "PUSH a crosspoint key to route a channel.",
+        "PICK BROADCAST or MIX-MINUS for a preset.",
+        "PUSH STO and A to store a snapshot.",
+        "WATCH the switch light on the M460 strip."
       ]
     },
     {
@@ -81,10 +85,11 @@
       "engine": { "plugin": "router", "device": "rtr*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "SET master levels for PGM, SUB 1-4, AUX 1-4, FB 1-2 and IFB 1-2.",
-        "PUSH or HOLD TALK on IFB 1 or IFB 2 to duck program and speak to talent.",
-        "PUSH AFL on any destination to listen on the monitor bus.",
-        "PICK RTR 1-12 to mirror any bus live into the Audio Tap router."
+        "SET LEVEL on PGM, SUB, AUX and IFB.",
+        "HOLD INTERRUPT on IFB 1 to talk.",
+        "PICK an RTR slot for the Tap router.",
+        "PUSH AFL on a destination.",
+        "LISTEN on the monitor bus."
       ]
     }
   ]
