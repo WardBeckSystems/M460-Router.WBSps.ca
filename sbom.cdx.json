@@ -1,0 +1,55 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:df305400-6545-5663-82e5-e0e214fe1d4b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-20T07:38:46Z",
+    "tools": [
+      {
+        "vendor": "Ward-Beck Systems",
+        "name": "generate_sbom.py",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "bom-ref": "root:M460-Router.WBSps.ca@1.0.0",
+      "type": "application",
+      "name": "M460-Router.WBSps.ca",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Standalone Ward-Beck M460 / M460A / M460M Broadcast Console & Crosspoint Router alternative (Buses, Aux Sends, Foldback, and IFB)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/WardBeckSystems/M460-Router.WBSps.ca"
+        }
+      ],
+      "purl": "pkg:github/WardBeckSystems/M460-Router.WBSps.ca@4bf6dd5c1b9e60f1046841d8060a52f1cfe3183c",
+      "properties": [
+        {
+          "name": "git:commit",
+          "value": "4bf6dd5c1b9e60f1046841d8060a52f1cfe3183c"
+        }
+      ]
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "m460-router.wbsps.ca@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "root:M460-Router.WBSps.ca@1.0.0",
+      "dependsOn": []
+    }
+  ]
+}
