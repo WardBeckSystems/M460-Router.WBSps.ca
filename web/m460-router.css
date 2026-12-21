@@ -1230,3 +1230,24 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
 }
+
+/* ── In the XTM's rack (index.ts, options.rack): each strip, the matrix and the master are rack modules with the
+   rack's own WBS top and foot, so the strips' own head and foot plates are not drawn twice. ── */
+.m460-rack-mod { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; }
+.m460-rack-mod .m460-module-head, .m460-rack-mod .m460-module-foot { display: none; }
+/* A strip (152 × 1 285 px as a console strip) stands in two columns in a module two wide: BUS ASSIGN, the input and
+   the equaliser down the first, the sends, the meter and the fader down the second (a column wraps at 760 px), at 0.7. */
+.m460-rack-strip > .m460-strip {
+  flex: none; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; column-gap: 8px;
+  height: 760px; width: 312px; zoom: 0.7; align-self: center;
+}
+.m460-rack-strip .m460-input-module { display: contents; }
+.m460-rack-strip .m460-strip > *, .m460-rack-strip .m460-input-module > * { width: 152px; box-sizing: border-box; }
+.m460-rack-strip .m460-aluminium-rail { display: none; }
+/* the sources of the rack are the Tap's flows only: no tone, noise or microphone of the browser */
+.m460-rack-strip [data-action="set-source"] { display: none; }
+.m460-rack-mod > .m460-panel { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+/* the master fits its module five wide: its groups (PGM and SUB, AUX, FB, IFB) in two columns, at 0.65 */
+.m460-rack-master > .m460-panel { zoom: 0.65; }
+.m460-rack-master .m460-dest-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
+.m460-rack-master .m460-dest-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }

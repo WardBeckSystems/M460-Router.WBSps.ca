@@ -42,13 +42,39 @@ export interface MountedM460Router {
   readonly dispose: () => void;
 }
 
-/** Mounts the standalone Ward-Beck M460 Console and Router inside the given container element. */
-export function mountM460Router(container: HTMLElement): MountedM460Router {
+/**
+ * How the console is mounted. `rack`: inside the XTM (Ward-Beck XTM console), as rack modules (a WBS (Ward-Beck
+ * Systems) top with the model on each: M460 / M460A / M460M strips, M460-MX, M460-BUS), with the Tap at `tapBase`.
+ *
+ * Why (user, 2026-12-20: "Rack view, Tap audio"): in the XTM the levels and the routing come from the Tap only, so the
+ * rack has no browser engine (no tones, no noise, no microphone) and no needle moves that the Tap did not measure. The
+ * standalone page keeps its engine.
+ */
+export interface MountOptions { readonly rack?: { readonly tapBase: string } }
+
+/** The words at the foot of each rack module (what it does). */
+const RACK_DOES: Record<string, string> = { M460: 'M460 INPUT', M460A: 'M460A INPUT', M460M: 'M460M INPUT/EQ' };
+
+/** Wraps `inner` as one rack module of the XTM: the WBS top with `model`, `units` wide, what it does at the foot. */
+const rackModule = (model: string, units: number, does: string, inner: string, extraClass = ''): string =>
+  `<section class="wbs-mod m460-rack-mod ${extraClass}" data-rack-units="${units}" style="--rack-units:${units}" aria-label="${escapeText(`${model} ${does}`)}">
+    <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>${escapeText(model)}</span></div>
+    ${inner}
+    <div class="wbs-mod-does">${escapeText(does)}</div>
+  </section>`;
+
+/** Mounts the Ward-Beck M460 Console and Router inside the given container element: the standalone page, or the XTM's rack (`options.rack`). */
+export function mountM460Router(container: HTMLElement, options: MountOptions = {}): MountedM460Router {
   const store = new ConsoleStore();
   const audioEngine = new M460AudioEngine();
   const tapBridge = new TapRouterBridge();
+  const rack = options.rack;
 
-  const initialTapAddress = store.getState().tapBaseAddress;
+  const initialTapAddress = rack ? rack.tapBase : store.getState().tapBaseAddress;
+  // In the rack every channel takes a flow of the Tap (PICK TAP FLOW): the browser makes no sound of its own there.
+  if (rack) {
+    store.update((state) => ({ ...state, channels: state.channels.map((channel) => ({ ...channel, sourceKind: 'tap-flow' as ChannelSourceKind })) }), false);
+  }
   if (initialTapAddress) {
     tapBridge.configure(initialTapAddress);
   }
@@ -61,6 +87,15 @@ export function mountM460Router(container: HTMLElement): MountedM460Router {
     const stripsMarkup = state.channels
       .map((channel, index) => renderChannelStrip(channel, index, tapSnapshot.flows))
       .join('');
+
+    if (rack) {
+      // the rack: one module for each strip, then the matrix and the master (each with its model on the top)
+      const strips = state.channels
+        .map((channel, index) => rackModule(channel.variant, 2, RACK_DOES[channel.variant] ?? 'INPUT', renderChannelStrip(channel, index, tapSnapshot.flows), 'm460-rack-strip'))
+        .join('');
+      container.innerHTML = `<div class="wbs-bay m460-rack-bay" data-view="split">${strips}${rackModule('M460-MX', 5, 'ROUTER MATRIX', renderRouterMatrix(state, store.canUndo()), 'm460-rack-matrix')}${rackModule('M460-BUS', 5, 'BUS & IFB MASTER', renderMasterBuses(state), 'm460-rack-master')}</div>`;
+      return;
+    }
 
     container.innerHTML = `
       <div class="m460-shell" data-view="${state.viewMode}">
@@ -102,7 +137,7 @@ export function mountM460Router(container: HTMLElement): MountedM460Router {
 
   const handleStateSync = (): void => {
     const state = store.getState();
-    audioEngine.applyState(state);
+    if (!rack) audioEngine.applyState(state);
     void tapBridge.syncRouting(state);
     renderAll();
   };
@@ -480,7 +515,8 @@ export function mountM460Router(container: HTMLElement): MountedM460Router {
     }
   });
 
-  // Live animation loop updating every channel, destination, and control room meter needle.
+  // Live animation loop updating every channel, destination, and control room meter needle (the browser engine's
+  // readings: the standalone page only; in the rack nothing is measured here, so the needles rest).
   const tickMeters = (): void => {
     const frame = audioEngine.readMeters();
     for (let channelIndex = 0; channelIndex < frame.channelMeters.length; channelIndex += 1) {
@@ -499,7 +535,7 @@ export function mountM460Router(container: HTMLElement): MountedM460Router {
   };
 
   renderAll();
-  animationHandle = window.requestAnimationFrame(tickMeters);
+  if (!rack) animationHandle = window.requestAnimationFrame(tickMeters);
 
   return {
     store,
