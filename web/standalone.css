@@ -1,0 +1,18 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* The standalone page only (main.ts). Never imported by index.ts: in the XTM these rules would dress the whole console,
+   and the footer keys came out wider after the M460 view had been opened (WardBeckSystems/XTM.WBSps.ca#254). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--m460-bg);
+  color: var(--m460-ink);
+  font-family: var(--m460-font);
+  -webkit-font-smoothing: antialiased;
+}

@@ -4,6 +4,7 @@
  */
 
 import { mountM460Router } from './index.ts';
+import './standalone.css';
 
 const rootElement = document.getElementById('m460RouterRoot');
 if (rootElement) {

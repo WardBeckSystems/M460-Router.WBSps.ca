@@ -27,21 +27,8 @@
   --m460-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  background: var(--m460-bg);
-  color: var(--m460-ink);
-  font-family: var(--m460-font);
-  -webkit-font-smoothing: antialiased;
-}
-
+/* The page's own rules (html, body, *) are in standalone.css: this sheet goes into the XTM with the module, and they
+   changed the lettering of the whole console there. */
 .m460-shell {
   display: flex;
   flex-direction: column;
