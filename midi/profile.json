@@ -1,0 +1,46 @@
+{
+  "midi_ci_version": 2,
+  "status": "draft",
+  "profile_messages": {
+    "20": "Profile Inquiry",
+    "21": "Reply to Profile Inquiry",
+    "22": "Set Profile On",
+    "23": "Set Profile Off",
+    "24": "Profile Enabled Report",
+    "25": "Profile Disabled Report"
+  },
+  "models": [
+    "M460",
+    "M460-BUS",
+    "M460-MX",
+    "M460A",
+    "M460M"
+  ],
+  "names": [
+    "M460 Input & Bus Assign Strip",
+    "M460A Production Input Strip",
+    "M460M Input & Equalizer Module",
+    "M460 Crosspoint Router Matrix",
+    "M460 Bus, Aux, Foldback & IFB Master"
+  ],
+  "devices": [
+    {
+      "plugin": "router",
+      "bucket": "CONTROL",
+      "bucket_identifier": 19,
+      "profile_identifier": [
+        "7D",
+        "00",
+        "00",
+        "13",
+        "01"
+      ],
+      "resources": [
+        "ResourceList",
+        "DeviceInfo",
+        "State"
+      ],
+      "parameters": []
+    }
+  ]
+}
