@@ -8,7 +8,7 @@
  *     auxiliary, foldback, and interruptible foldback sends) separated from the preamp strip by a brushed silver rail.
  *   - Lower M460 Input Module: red-capped Elma preamp gain knob, input selector,
  *     phase invert, high-pass filter, variant-accurate equaliser (M460 none, M460A 3-band, M460M 4-band
- *     plus Sound Reinforcement direct out), rotary send levels with before/after fader switches, panner,
+ *     plus Sound Reinforcement direct out), one rotary knob a send (left before the fader, right after it, OFF at the bottom, a push switch), panner,
  *     square analog meter, Penny & Giles vertical fader, listen/solo, and red illuminated ON switch.
  */
 
@@ -160,7 +160,7 @@ function renderEqualiserSection(channel: ChannelStripState, channelIndex: number
     </div>`;
 }
 
-/** Renders rotary send levels and before/after fader toggles for auxiliary, foldback, and interruptible foldback destinations. */
+/** Renders the bipolar send knobs (before the fader to the left, after it to the right) for auxiliary, foldback, and interruptible foldback destinations. */
 function renderSendSection(channel: ChannelStripState, channelIndex: number): string {
   const rows = SEND_DESTINATIONS.map((descriptor) => {
     const send = channel.sendControls[descriptor.identifier];
@@ -171,20 +171,26 @@ function renderSendSection(channel: ChannelStripState, channelIndex: number): st
         : descriptor.group === 'foldback'
           ? 'blue'
           : 'grey';
+    const side = send.level <= 0 ? 'off' : send.beforeFader ? 'pre' : 'post';
+    const place = side === 'off' ? 0 : (send.beforeFader ? -1 : 1) * send.level;
     return `
-      <div class="m460-send-row${send.assigned ? ' active' : ' m460-dimmed'}">
-        ${renderElmaKnob({
-          label: descriptor.shortLabel,
-          valueText: send.assigned ? formatDecibels(decibels) : 'OFF',
-          normalised: send.level,
-          capTone: tone,
-          small: true,
-          dataAttributes: `data-knob="send-level" data-channel="${channelIndex}" data-destination="${descriptor.identifier}"`,
-        })}
-        <button type="button" class="m460-mini-pill${send.beforeFader ? ' lit' : ''}"
-          data-action="toggle-send-pre" data-channel="${channelIndex}" data-destination="${descriptor.identifier}"
-          aria-pressed="${send.beforeFader ? 'true' : 'false'}"
-          title="Toggle PRE / POST fader for ${escapeText(descriptor.fullName)}">${send.beforeFader ? 'PRE' : 'PST'}</button>
+      <div class="m460-send-row${send.assigned ? ' active' : ' m460-dimmed'}" data-tap="${side}">
+        <div class="m460-send-knob">
+          <svg class="m460-send-scale" viewBox="-24 -24 48 48" aria-hidden="true"><path class="m460-send-pre" d="M-8 20.5A22 22 0 0 1 -14.7 -16.4"/><path class="m460-send-post" d="M8 20.5A22 22 0 0 0 14.7 -16.4"/></svg>
+          ${renderElmaKnob({
+            label: descriptor.shortLabel,
+            valueText: !send.assigned || side === 'off' ? 'OFF' : `${side.toUpperCase()} ${formatDecibels(decibels)}`,
+            normalised: send.level,
+            angle: 180 - place * 150,
+            capTone: tone,
+            small: true,
+            dataAttributes: `data-knob="send-level" data-channel="${channelIndex}" data-destination="${descriptor.identifier}"`,
+          })}
+          <button type="button" class="m460-send-push"
+            data-action="toggle-crosspoint" data-channel="${channelIndex}" data-destination="${descriptor.identifier}"
+            aria-pressed="${send.assigned ? 'true' : 'false'}"
+            title="Push: ${escapeText(descriptor.fullName)} off or on. Turn left PRE, right POST; double-click: the other tap"></button>
+        </div>
       </div>`;
   }).join('');
 
@@ -400,7 +406,12 @@ export function applyStripKnobAdjustment(
   }
   if (knobName === 'send-level' && destination) {
     const currentSend = channel.sendControls[destination];
-    const nextLevel = resetToDefault ? 0.75 : clampNumber(currentSend.level + deltaNormalised, 0, 1);
+    // One place from -1 (PRE) through 0 (OFF) to +1 (POST). A double-click keeps the level and takes the other tap.
+    const place = (currentSend.beforeFader ? -1 : 1) * currentSend.level;
+    const turned = place === 0 ? deltaNormalised : clampNumber(place + deltaNormalised, -1, 1);
+    const nextPlace = Math.abs(turned) < 0.01 ? 0 : turned;
+    const nextLevel = resetToDefault ? currentSend.level : Math.abs(nextPlace);
+    const nextBeforeFader = resetToDefault ? !currentSend.beforeFader : nextPlace === 0 ? currentSend.beforeFader : nextPlace < 0;
     return {
       ...channel,
       busAssignments: { ...channel.busAssignments, [destination]: true },
@@ -410,6 +421,7 @@ export function applyStripKnobAdjustment(
           ...currentSend,
           assigned: true,
           level: Math.round(nextLevel * 1000) / 1000,
+          beforeFader: nextBeforeFader,
         },
       },
     };

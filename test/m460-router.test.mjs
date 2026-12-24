@@ -152,7 +152,13 @@ test('strip knob helper adjusts gain, high-pass filter, equaliser, and send leve
 
   const sent = applyStripKnobAdjustment(baseChannel, 'send-level', 0.1, false, 'auxiliary-4');
   assert.equal(sent.busAssignments['auxiliary-4'], true);
-  assert.ok(sent.sendControls['auxiliary-4'].level > 0.75);
+  // auxiliary 4 starts before the fader, so its knob is left of OFF: turned right it gives less, left more
+  assert.ok(sent.sendControls['auxiliary-4'].level < 0.75);
+  const raised = applyStripKnobAdjustment(baseChannel, 'send-level', -0.1, false, 'auxiliary-4');
+  assert.ok(raised.sendControls['auxiliary-4'].level > 0.75);
+  const flipped = applyStripKnobAdjustment(raised, 'send-level', 0, true, 'auxiliary-4');
+  assert.equal(flipped.sendControls['auxiliary-4'].beforeFader, false);
+  assert.equal(flipped.sendControls['auxiliary-4'].level, raised.sendControls['auxiliary-4'].level);
 });
 
 test('Audio Tap router payload mirrors live channels into mapped router outputs', () => {

@@ -39,8 +39,10 @@ export function renderElmaKnob(options: {
   readonly capTone: 'red' | 'white' | 'grey' | 'amber' | 'blue';
   readonly dataAttributes: string;
   readonly small?: boolean;
+  /** The pointer's angle in degrees, where it is not the 0 … 1 sweep (the bipolar send knob). */
+  readonly angle?: number;
 }): string {
-  const angle = normalisedToAngle(options.normalised).toFixed(1);
+  const angle = (options.angle ?? normalisedToAngle(options.normalised)).toFixed(1);
   const sizeClass = options.small ? 'm460-knob m460-knob-small' : 'm460-knob';
   return `
     <div class="${sizeClass}" ${options.dataAttributes} role="slider" tabindex="0"

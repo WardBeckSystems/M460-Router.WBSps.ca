@@ -268,14 +268,6 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
       return;
     }
 
-    if (action === 'toggle-send-pre' && channelIndex >= 0 && destination) {
-      store.update((state) => {
-        const current = state.channels[channelIndex]?.sendControls[destination]?.beforeFader ?? false;
-        return updateChannelSend(state, channelIndex, destination, { beforeFader: !current });
-      });
-      return;
-    }
-
     if (action === 'toggle-pfl' && channelIndex >= 0) {
       store.update((state) =>
         updateChannelStrip(state, channelIndex, (channel) => ({
