@@ -109,6 +109,7 @@ export function bindRotaryKnobs(
 ): void {
   let activeKnob: HTMLElement | null = null;
   let lastClientVertical = 0;
+  let lastClientHorizontal = 0;
 
   container.addEventListener('pointerdown', (event) => {
     const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('.m460-knob');
@@ -119,14 +120,17 @@ export function bindRotaryKnobs(
     }
     activeKnob = target;
     lastClientVertical = event.clientY;
+    lastClientHorizontal = event.clientX;
     target.setPointerCapture(event.pointerId);
     event.preventDefault();
   });
 
   container.addEventListener('pointermove', (event) => {
     if (!activeKnob) return;
-    const deltaPixels = lastClientVertical - event.clientY;
+    // Up and right turn up, the law of every knob (src/modules/knob-drag.ts).
+    const deltaPixels = lastClientVertical - event.clientY + (event.clientX - lastClientHorizontal);
     lastClientVertical = event.clientY;
+    lastClientHorizontal = event.clientX;
     if (deltaPixels === 0) return;
     const sensitivity = event.shiftKey ? 0.002 : 0.0065;
     onAdjust(activeKnob, deltaPixels * sensitivity, false);
