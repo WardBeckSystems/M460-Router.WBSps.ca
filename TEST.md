@@ -26,4 +26,9 @@ python3 ../../tools/expanded_variable_sweep.py --check web/*.ts vite.config.ts t
 4. Click any white (`PGM`, `SUB 1–4`) or yellow (`AUX 1–4`, `FB 1–2`, `IFB 1–2`) rectangular assign key at the top of a channel strip and confirm the matching crosspoint lights immediately in the **M460-MX Crosspoint Router** matrix (and vice versa).
 5. Push **MIX-MINUS** in the router toolbar; confirm `REMOTE 1` is excluded from `IFB 1` and `REMOTE 2` is excluded from `IFB 2`. Press **Ctrl+Z** (or **UNDO**) to revert.
 6. Push **AFL** on `IFB 1`, then push **INTERRUPT** on `IFB 1`; confirm the `IFB 1` program feed ducks by the chosen dim depth (`-12`, `-18`, `-24`, or `CUT`) while producer talkback injects.
-7. Optionally enter a running Audio Tap URL (e.g. `http://127.0.0.1:8080`) in the header field to discover live MXL flows and mirror mapped `RTR 1–12` outputs via `POST /api/router`.
+7. **Caution:** this step changes the router of the Tap. Use a test Tap. Optionally enter a running Audio Tap URL (e.g. `http://127.0.0.1:8467`) in the header field to discover live MXL flows and mirror mapped `RTR 1–12` outputs via `POST /api/router`.
+
+## Last test by hand
+
+Not tested.
+Automated: 2026-12-24, `node --test test/m460-router.test.mjs`, 8 of 8 passed.
