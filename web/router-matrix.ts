@@ -9,9 +9,9 @@
  * memory snapshots (A through D).
  */
 
-import { escapeText } from './controls.ts';
 import { DESTINATIONS, countActiveCrosspoints } from './state.ts';
 import type { ConsoleState, RoutingPresetName } from './types.ts';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 const PRESET_BUTTONS: readonly { readonly preset: RoutingPresetName; readonly label: string }[] = [
   { preset: 'broadcast', label: 'BROADCAST' },
@@ -33,8 +33,8 @@ export function renderRouterMatrix(state: ConsoleState, canUndo: boolean): strin
     const interruptClass = master?.interruptActive ? ' is-interrupt' : '';
     return `
       <th scope="col" class="m460-mx-colhead ${descriptor.accentClass}${mutedClass}${interruptClass}">
-        <div class="m460-mx-col-short">${escapeText(descriptor.shortLabel)}</div>
-        <div class="m460-mx-col-group">${escapeText(descriptor.group.toUpperCase())}</div>
+        <div class="m460-mx-col-short">${escapeMarkup(descriptor.shortLabel)}</div>
+        <div class="m460-mx-col-group">${escapeMarkup(descriptor.group.toUpperCase())}</div>
       </th>`;
   }).join('');
 
@@ -53,7 +53,7 @@ export function renderRouterMatrix(state: ConsoleState, canUndo: boolean): strin
               data-channel="${channelIndex}"
               data-destination="${descriptor.identifier}"
               aria-pressed="${active ? 'true' : 'false'}"
-              title="CH ${channel.channelNumber} (${escapeText(channel.label)}) -> ${escapeText(descriptor.fullName)}">
+              title="CH ${channel.channelNumber} (${escapeMarkup(channel.label)}) -> ${escapeMarkup(descriptor.fullName)}">
               <span class="m460-xpt-led" aria-hidden="true"></span>
               <span class="m460-xpt-tag">${active ? (modeTag || 'ON') : ''}</span>
             </button>
@@ -65,7 +65,7 @@ export function renderRouterMatrix(state: ConsoleState, canUndo: boolean): strin
           <th scope="row" class="m460-mx-rowhead">
             <span class="m460-mx-signal-led" data-row-signal="${channelIndex}" aria-hidden="true"></span>
             <span class="m460-mx-chnum">CH ${channel.channelNumber}</span>
-            <span class="m460-mx-chname">${escapeText(channel.label)}</span>
+            <span class="m460-mx-chname">${escapeMarkup(channel.label)}</span>
             <span class="m460-mx-chvar">${channel.variant}</span>
           </th>
           ${cells}

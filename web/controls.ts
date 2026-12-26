@@ -7,15 +7,7 @@
  */
 
 import type { MeterReading } from './types.ts';
-
-/** Escapes untrusted text before placing it inside markup attributes or text nodes. */
-export function escapeText(rawText: string): string {
-  return rawText
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** Converts a normalised value (0..1) into a knob pointer angle between -135 and +135 degrees. */
 export function normalisedToAngle(normalised: number): number {
@@ -46,8 +38,8 @@ export function renderElmaKnob(options: {
   const sizeClass = options.small ? 'm460-knob m460-knob-small' : 'm460-knob';
   return `
     <div class="${sizeClass}" ${options.dataAttributes} role="slider" tabindex="0"
-      aria-label="${escapeText(options.label)}" aria-valuetext="${escapeText(options.valueText)}"
-      title="${escapeText(options.label)}: ${escapeText(options.valueText)} (drag up/down or scroll)">
+      aria-label="${escapeMarkup(options.label)}" aria-valuetext="${escapeMarkup(options.valueText)}"
+      title="${escapeMarkup(options.label)}: ${escapeMarkup(options.valueText)} (drag up/down or scroll)">
       <div class="m460-knob-dial">
         <svg viewBox="-24 -24 48 48" class="m460-knob-svg" aria-hidden="true">
           <circle cx="0" cy="0" r="20" class="m460-knob-skirt" />
@@ -58,8 +50,8 @@ export function renderElmaKnob(options: {
           </g>
         </svg>
       </div>
-      <div class="m460-knob-label">${escapeText(options.label)}</div>
-      <div class="m460-knob-readout">${escapeText(options.valueText)}</div>
+      <div class="m460-knob-label">${escapeMarkup(options.label)}</div>
+      <div class="m460-knob-readout">${escapeMarkup(options.valueText)}</div>
     </div>`;
 }
 
@@ -67,8 +59,8 @@ export function renderElmaKnob(options: {
 export function renderAnalogMeter(meterIdentifier: string, caption: string, compact = false): string {
   const compactClass = compact ? ' m460-vu-compact' : '';
   return `
-    <div class="m460-vu${compactClass}" data-meter-id="${escapeText(meterIdentifier)}">
-      <svg viewBox="0 0 110 64" class="m460-vu-svg" aria-label="${escapeText(caption)}">
+    <div class="m460-vu${compactClass}" data-meter-id="${escapeMarkup(meterIdentifier)}">
+      <svg viewBox="0 0 110 64" class="m460-vu-svg" aria-label="${escapeMarkup(caption)}">
         <rect x="1.5" y="1.5" width="107" height="61" rx="3" class="m460-vu-bezel" />
         <rect x="5" y="5" width="100" height="54" rx="2" class="m460-vu-face" />
         <path d="M 16 44 A 46 46 0 0 1 73 18" class="m460-vu-scale" fill="none" />
@@ -78,7 +70,7 @@ export function renderAnalogMeter(meterIdentifier: string, caption: string, comp
         <text x="53" y="18" class="m460-vu-tick">-3</text>
         <text x="72" y="18" class="m460-vu-tick-red">0</text>
         <text x="87" y="29" class="m460-vu-tick-red">+3</text>
-        <text x="55" y="42" text-anchor="middle" class="m460-vu-caption">${escapeText(caption)}</text>
+        <text x="55" y="42" text-anchor="middle" class="m460-vu-caption">${escapeMarkup(caption)}</text>
         <g class="m460-vu-needle-group" style="transform: rotate(-44deg)">
           <line x1="55" y1="58" x2="55" y2="12" class="m460-vu-needle" />
         </g>

@@ -10,7 +10,7 @@
 
 import './m460-router.css';
 import { M460AudioEngine } from './audio-engine.ts';
-import { bindRotaryKnobs, escapeText, updateAnalogMeterElement } from './controls.ts';
+import { bindRotaryKnobs, updateAnalogMeterElement } from './controls.ts';
 import { applyStripKnobAdjustment, renderChannelStrip } from './m460-strip.ts';
 import { applyMasterKnobAdjustment, renderMasterBuses } from './master-buses.ts';
 import { renderRouterMatrix } from './router-matrix.ts';
@@ -34,6 +34,7 @@ import type {
   ModuleVariant,
   RoutingPresetName,
 } from './types.ts';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 export interface MountedM460Router {
   readonly store: ConsoleStore;
@@ -57,10 +58,10 @@ const RACK_DOES: Record<string, string> = { M460: 'M460 INPUT', M460A: 'M460A IN
 
 /** Wraps `inner` as one rack module of the XTM: the WBS top with `model`, `units` wide, what it does at the foot. */
 const rackModule = (model: string, units: number, does: string, inner: string, extraClass = ''): string =>
-  `<section class="wbs-mod m460-rack-mod ${extraClass}" data-rack-units="${units}" style="--rack-units:${units}" aria-label="${escapeText(`${model} ${does}`)}">
-    <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>${escapeText(model)}</span></div>
+  `<section class="wbs-mod m460-rack-mod ${extraClass}" data-rack-units="${units}" style="--rack-units:${units}" aria-label="${escapeMarkup(`${model} ${does}`)}">
+    <div class="wbs-mod-top"><span>WBS</span><i class="wbs-screw"></i><span>${escapeMarkup(model)}</span></div>
     ${inner}
-    <div class="wbs-mod-does">${escapeText(does)}</div>
+    <div class="wbs-mod-does">${escapeMarkup(does)}</div>
   </section>`;
 
 /** Mounts the Ward-Beck M460 Console and Router inside the given container element: the standalone page, or the XTM's rack (`options.rack`). */
@@ -117,10 +118,10 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
               ${state.audioRunning ? 'AUDIO LIVE' : 'START AUDIO'}
             </button>
             <input type="text" class="m460-tap-input" data-action="set-tap-address"
-              value="${escapeText(state.tapBaseAddress)}"
+              value="${escapeMarkup(state.tapBaseAddress)}"
               placeholder="Tap URL (optional)"
               aria-label="Optional Audio Tap server address" />
-            <span class="m460-tap-pill${tapSnapshot.online ? ' online' : ''}">${escapeText(tapSnapshot.lastSyncText)}</span>
+            <span class="m460-tap-pill${tapSnapshot.online ? ' online' : ''}">${escapeMarkup(tapSnapshot.lastSyncText)}</span>
             <button type="button" class="m460-toolbar-key" data-action="export-json" title="Download console state file">EXPORT</button>
           </div>
         </header>

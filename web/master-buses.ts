@@ -8,9 +8,10 @@
  * depth (-12, -18, -24, and full cut).
  */
 
-import { escapeText, renderAnalogMeter, renderElmaKnob } from './controls.ts';
+import { renderAnalogMeter, renderElmaKnob } from './controls.ts';
 import { clampNumber, faderPositionToDecibels, formatDecibels } from './state.ts';
 import type { ConsoleState, DestinationGroup, DestinationMasterState } from './types.ts';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 const GROUP_SECTIONS: readonly { readonly group: DestinationGroup; readonly heading: string }[] = [
   { group: 'bus', heading: 'PROGRAM & SUBGROUP BUSES' },
@@ -59,7 +60,7 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
           <button type="button" class="m460-talk-key${master.interruptActive ? ' lit' : ''}"
             data-action="toggle-ifb-interrupt" data-destination="${master.identifier}"
             aria-pressed="${master.interruptActive ? 'true' : 'false'}"
-            title="Interrupt ${escapeText(master.shortLabel)}: duck programme feed and inject producer talkback">
+            title="Interrupt ${escapeMarkup(master.shortLabel)}: duck programme feed and inject producer talkback">
             ${master.interruptActive ? 'TALKING' : 'INTERRUPT'}
           </button>
           <div class="m460-dim-bar" role="group" aria-label="IFB dim depth">
@@ -75,7 +76,7 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
   return `
     <div class="m460-dest-card m460-group-${master.group}${master.muted ? ' is-muted' : ''}${master.interruptActive ? ' is-interrupt' : ''}">
       <div class="m460-dest-head">
-        <span class="m460-dest-name">${escapeText(master.shortLabel)}</span>
+        <span class="m460-dest-name">${escapeMarkup(master.shortLabel)}</span>
         <span class="m460-dest-count">${assignedChannels} IN</span>
       </div>
       ${renderAnalogMeter(`destination-${master.identifier}`, master.shortLabel, true)}
@@ -91,7 +92,7 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
             aria-pressed="${master.muted ? 'true' : 'false'}"
             title="Mute destination output">MUTE</button>
           <select class="m460-rtr-select" data-action="set-tap-output" data-destination="${master.identifier}"
-            aria-label="Audio Tap router output for ${escapeText(master.shortLabel)}">
+            aria-label="Audio Tap router output for ${escapeMarkup(master.shortLabel)}">
             ${routerSlotOptions}
           </select>
         </div>
@@ -156,7 +157,7 @@ export function renderMasterBuses(state: ConsoleState): string {
       <div class="m460-control-room-bar">
         <div class="m460-cr-meter-box">
           ${renderAnalogMeter('monitor-bus', 'CONTROL ROOM', false)}
-          <div class="m460-cr-status">${escapeText(listeningLabel)}</div>
+          <div class="m460-cr-status">${escapeMarkup(listeningLabel)}</div>
         </div>
         <div class="m460-cr-knobs">
           ${monitorKnob}

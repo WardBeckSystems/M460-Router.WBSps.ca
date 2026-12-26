@@ -12,7 +12,7 @@
  *     square analog meter, Penny & Giles vertical fader, listen/solo, and red illuminated ON switch.
  */
 
-import { escapeText, renderAnalogMeter, renderElmaKnob } from './controls.ts';
+import { renderAnalogMeter, renderElmaKnob } from './controls.ts';
 import {
   BUS_DESTINATIONS,
   SEND_DESTINATIONS,
@@ -28,6 +28,7 @@ import type {
   ModuleVariant,
   TapFlowSummary,
 } from './types.ts';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 const VARIANT_CHOICES: readonly ModuleVariant[] = ['M460', 'M460A', 'M460M'];
 const INPUT_MODES: readonly InputSelectorMode[] = ['OFF', 'MIC', 'PAD', 'LINE'];
@@ -53,8 +54,8 @@ function renderRoutingAssignBank(channel: ChannelStripState, channelIndex: numbe
         data-channel="${channelIndex}"
         data-destination="${descriptor.identifier}"
         aria-pressed="${active ? 'true' : 'false'}"
-        title="Route CH ${channel.channelNumber} (${escapeText(channel.label)}) to ${escapeText(descriptor.fullName)}">
-        <span>${escapeText(descriptor.shortLabel)}</span>
+        title="Route CH ${channel.channelNumber} (${escapeMarkup(channel.label)}) to ${escapeMarkup(descriptor.fullName)}">
+        <span>${escapeMarkup(descriptor.shortLabel)}</span>
       </button>`;
   }).join('');
 
@@ -67,8 +68,8 @@ function renderRoutingAssignBank(channel: ChannelStripState, channelIndex: numbe
         data-channel="${channelIndex}"
         data-destination="${descriptor.identifier}"
         aria-pressed="${active ? 'true' : 'false'}"
-        title="Route CH ${channel.channelNumber} (${escapeText(channel.label)}) to ${escapeText(descriptor.fullName)}">
-        <span>${escapeText(descriptor.shortLabel)}</span>
+        title="Route CH ${channel.channelNumber} (${escapeMarkup(channel.label)}) to ${escapeMarkup(descriptor.fullName)}">
+        <span>${escapeMarkup(descriptor.shortLabel)}</span>
       </button>`;
   }).join('');
 
@@ -189,7 +190,7 @@ function renderSendSection(channel: ChannelStripState, channelIndex: number): st
           <button type="button" class="m460-send-push"
             data-action="toggle-crosspoint" data-channel="${channelIndex}" data-destination="${descriptor.identifier}"
             aria-pressed="${send.assigned ? 'true' : 'false'}"
-            title="Push: ${escapeText(descriptor.fullName)} off or on. Turn left PRE, right POST; double-click: the other tap"></button>
+            title="Push: ${escapeMarkup(descriptor.fullName)} off or on. Turn left PRE, right POST; double-click: the other tap"></button>
         </div>
       </div>`;
   }).join('');
@@ -233,7 +234,7 @@ export function renderChannelStrip(
           ${tapFlows
             .map(
               (flow) =>
-                `<option value="${escapeText(flow.flowIdentifier)}"${channel.tapFlowIdentifier === flow.flowIdentifier ? ' selected' : ''}>${escapeText(flow.label)}</option>`
+                `<option value="${escapeMarkup(flow.flowIdentifier)}"${channel.tapFlowIdentifier === flow.flowIdentifier ? ' selected' : ''}>${escapeMarkup(flow.label)}</option>`
             )
             .join('')}
         </select>`
@@ -340,7 +341,7 @@ export function renderChannelStrip(
               data-action="set-fader" data-channel="${channelIndex}"
               aria-label="Channel ${channel.channelNumber} fader"
               style="--fader-fill:${faderPercentage.toFixed(1)}%" />
-            <div class="m460-fader-readout">${escapeText(formatDecibels(faderDecibels))}</div>
+            <div class="m460-fader-readout">${escapeMarkup(formatDecibels(faderDecibels))}</div>
           </div>
         </div>
 
@@ -362,7 +363,7 @@ export function renderChannelStrip(
         </button>
 
         <input type="text" class="m460-scribble-tape" maxlength="10"
-          value="${escapeText(channel.label)}"
+          value="${escapeMarkup(channel.label)}"
           data-action="set-label" data-channel="${channelIndex}"
           aria-label="Channel ${channel.channelNumber} scribble strip name" />
 
