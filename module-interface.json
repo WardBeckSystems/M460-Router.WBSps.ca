@@ -9,7 +9,7 @@
   "takes": {
     "shell": [
       "--test",
-      "src/core/escape-markup"
+      "src/core/escape-markup.ts"
     ],
     "otherModules": [],
     "packages": [
