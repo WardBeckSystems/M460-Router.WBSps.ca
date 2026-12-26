@@ -28,7 +28,7 @@ import type {
   ModuleVariant,
   TapFlowSummary,
 } from './types.ts';
-import { escapeMarkup } from '../../src/core/escape-markup';
+import { escapeMarkup } from '../../src/core/escape-markup.ts';
 
 const VARIANT_CHOICES: readonly ModuleVariant[] = ['M460', 'M460A', 'M460M'];
 const INPUT_MODES: readonly InputSelectorMode[] = ['OFF', 'MIC', 'PAD', 'LINE'];

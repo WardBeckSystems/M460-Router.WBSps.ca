@@ -34,7 +34,7 @@ import type {
   ModuleVariant,
   RoutingPresetName,
 } from './types.ts';
-import { escapeMarkup } from '../../src/core/escape-markup';
+import { escapeMarkup } from '../../src/core/escape-markup.ts';
 
 export interface MountedM460Router {
   readonly store: ConsoleStore;

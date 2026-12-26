@@ -11,7 +11,7 @@
 
 import { DESTINATIONS, countActiveCrosspoints } from './state.ts';
 import type { ConsoleState, RoutingPresetName } from './types.ts';
-import { escapeMarkup } from '../../src/core/escape-markup';
+import { escapeMarkup } from '../../src/core/escape-markup.ts';
 
 const PRESET_BUTTONS: readonly { readonly preset: RoutingPresetName; readonly label: string }[] = [
   { preset: 'broadcast', label: 'BROADCAST' },

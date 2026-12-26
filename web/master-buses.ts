@@ -11,7 +11,7 @@
 import { renderAnalogMeter, renderElmaKnob } from './controls.ts';
 import { clampNumber, faderPositionToDecibels, formatDecibels } from './state.ts';
 import type { ConsoleState, DestinationGroup, DestinationMasterState } from './types.ts';
-import { escapeMarkup } from '../../src/core/escape-markup';
+import { escapeMarkup } from '../../src/core/escape-markup.ts';
 
 const GROUP_SECTIONS: readonly { readonly group: DestinationGroup; readonly heading: string }[] = [
   { group: 'bus', heading: 'PROGRAM & SUBGROUP BUSES' },

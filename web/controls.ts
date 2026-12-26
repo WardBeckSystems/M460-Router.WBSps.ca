@@ -7,7 +7,7 @@
  */
 
 import type { MeterReading } from './types.ts';
-import { escapeMarkup } from '../../src/core/escape-markup';
+import { escapeMarkup } from '../../src/core/escape-markup.ts';
 
 /** Converts a normalised value (0..1) into a knob pointer angle between -135 and +135 degrees. */
 export function normalisedToAngle(normalised: number): number {
