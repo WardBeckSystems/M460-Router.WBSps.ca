@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-27T02:43:59Z",
+   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
+   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
+   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "d0abfc301cbd"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "pass",
+   "why": "1 ran",
+   "date": "2026-12-27T02:43:59Z",
+   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
+   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
+   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "d0abfc301cbd"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "skipped",
+   "why": "no views listed",
+   "date": "2026-12-27T02:43:59Z",
+   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
+   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
+   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "d0abfc301cbd"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "6 pages, 21 links, external skipped",
+   "date": "2026-12-27T02:43:59Z",
+   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
+   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
+   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "d0abfc301cbd"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-27T02:43:59Z",
+   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
+   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
+   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "d0abfc301cbd"
+  }
+ },
+ "sets": {
+  "d0abfc301cbd": [
+   "M460-Router.WBSps.ca/.gitignore",
+   "M460-Router.WBSps.ca/README.md",
+   "M460-Router.WBSps.ca/SBOM.md",
+   "M460-Router.WBSps.ca/TEST.md",
+   "M460-Router.WBSps.ca/dist/assets/index-ClC0wW-l.js",
+   "M460-Router.WBSps.ca/dist/assets/index-DjmJlUbN.css",
+   "M460-Router.WBSps.ca/dist/index.html",
+   "M460-Router.WBSps.ca/index.html",
+   "M460-Router.WBSps.ca/midi/README.md",
+   "M460-Router.WBSps.ca/midi/profile.json",
+   "M460-Router.WBSps.ca/module-interface.json",
+   "M460-Router.WBSps.ca/module.json",
+   "M460-Router.WBSps.ca/package.json",
+   "M460-Router.WBSps.ca/sbom.cdx.json",
+   "M460-Router.WBSps.ca/test/m460-router.test.mjs",
+   "M460-Router.WBSps.ca/test/module-test.json",
+   "M460-Router.WBSps.ca/test/run.mjs",
+   "M460-Router.WBSps.ca/tsconfig.json",
+   "M460-Router.WBSps.ca/vite.config.ts",
+   "M460-Router.WBSps.ca/web/audio-engine.ts",
+   "M460-Router.WBSps.ca/web/controls.ts",
+   "M460-Router.WBSps.ca/web/index.ts",
+   "M460-Router.WBSps.ca/web/m460-router.css",
+   "M460-Router.WBSps.ca/web/m460-strip.ts",
+   "M460-Router.WBSps.ca/web/main.ts",
+   "M460-Router.WBSps.ca/web/master-buses.ts",
+   "M460-Router.WBSps.ca/web/router-matrix.ts",
+   "M460-Router.WBSps.ca/web/standalone.css",
+   "M460-Router.WBSps.ca/web/state.ts",
+   "M460-Router.WBSps.ca/web/tap-bridge.ts",
+   "M460-Router.WBSps.ca/web/types.ts",
+   "M460-Router.WBSps.ca/web/vite-env.d.ts"
+  ]
+ }
+}
