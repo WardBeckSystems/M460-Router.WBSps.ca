@@ -741,7 +741,7 @@
 }
 
 .m460-vu-peak-lamp.lit {
-  background: #ff2b1a;
+  background: var(--health-dead, #ff2b1a);
   box-shadow: 0 0 7px #ff2b1a;
 }
 
