@@ -25,6 +25,7 @@ import {
   updateChannelStrip,
   updateDestinationMaster,
 } from './state.ts';
+import { startRackRouting } from './rack-routing.ts';
 import { TapRouterBridge } from './tap-bridge.ts';
 import type {
   ChannelSourceKind,
@@ -66,18 +67,14 @@ const rackModule = (model: string, units: number, does: string, inner: string, e
 
 /** Mounts the Ward-Beck M460 Console and Router inside the given container element: the standalone page, or the XTM's rack (`options.rack`). */
 export function mountM460Router(container: HTMLElement, options: MountOptions = {}): MountedM460Router {
-  const store = new ConsoleStore();
-  const audioEngine = new M460AudioEngine();
-  const tapBridge = new TapRouterBridge();
   const rack = options.rack;
+  // the rack shows the routing that the console started (rack-routing.ts); the standalone page has its own
+  const { store, tapBridge } = rack ? startRackRouting(rack.tapBase) : { store: new ConsoleStore(), tapBridge: new TapRouterBridge() };
+  const audioEngine = new M460AudioEngine();
 
-  const initialTapAddress = rack ? rack.tapBase : store.getState().tapBaseAddress;
-  // In the rack every channel takes a flow of the Tap (PICK TAP FLOW): the browser makes no sound of its own there.
-  if (rack) {
-    store.update((state) => ({ ...state, channels: state.channels.map((channel) => ({ ...channel, sourceKind: 'tap-flow' as ChannelSourceKind })) }), false);
-  }
-  if (initialTapAddress) {
-    tapBridge.configure(initialTapAddress);
+  const ownTapAddress = rack ? '' : store.getState().tapBaseAddress;
+  if (ownTapAddress) {
+    tapBridge.configure(ownTapAddress);
   }
 
   let animationHandle: number | null = null;
@@ -138,15 +135,14 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
 
   const handleStateSync = (): void => {
     const state = store.getState();
-    if (!rack) audioEngine.applyState(state);
-    void tapBridge.syncRouting(state);
+    if (!rack) { audioEngine.applyState(state); void tapBridge.syncRouting(state); }
     renderAll();
   };
 
   const unsubscribeStore = store.subscribe(handleStateSync);
   const unsubscribeTap = tapBridge.subscribe(() => {
     renderAll();
-    void tapBridge.syncRouting(store.getState());
+    if (!rack) void tapBridge.syncRouting(store.getState());
   });
 
   // Event delegation for clicks across strips, matrix, and master bus controls.
@@ -542,7 +538,7 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
       window.removeEventListener('keydown', onKeyDown);
       unsubscribeStore();
       unsubscribeTap();
-      tapBridge.dispose();
+      if (!rack) tapBridge.dispose(); // the routing of the console goes on without the faces
       audioEngine.dispose();
     },
   };
