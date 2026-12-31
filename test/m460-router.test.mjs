@@ -111,6 +111,18 @@ test('interruptible foldback ducking computes exact dim attenuation when interru
   assert.equal(computeInterruptibleDuckGain(cutMaster), 0);
 });
 
+test('a listen key makes no undo step', () => {
+  const store = new ConsoleStore(createInitialState());
+  // As the held keys send it (web/index.ts listenKeyAt): on at the press, off at the release, without an undo step.
+  for (const on of [true, false]) {
+    store.update((state) => updateChannelStrip(state, 2, (channel) => ({ ...channel, beforeFaderListen: on })), false);
+    assert.equal(store.getState().channels[2].beforeFaderListen, on);
+  }
+  store.update((state) => updateDestinationMaster(state, DESTINATIONS[0].identifier, (master) => ({ ...master, afterFaderListen: true })), false);
+  assert.equal(store.canUndo(), false);
+  assert.equal(store.undo(), false);
+});
+
 test('snapshots and undo restore prior routing and channel strip states', () => {
   const store = new ConsoleStore(createInitialState());
   store.update((state) => saveSnapshot(state, 'A', 'SHOW OPEN'), false);

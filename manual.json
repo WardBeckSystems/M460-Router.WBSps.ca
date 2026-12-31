@@ -115,7 +115,7 @@
         },
         {
           "name": "PFL, AFL and SOLO",
-          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. On the page of this module alone, a tap leaves a key on and a hold keeps it on only while you hold it.",
           "match": [
             "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]
@@ -298,7 +298,7 @@
         },
         {
           "name": "PFL, AFL and SOLO",
-          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. On the page of this module alone, a tap leaves a key on and a hold keeps it on only while you hold it.",
           "match": [
             "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]
@@ -489,7 +489,7 @@
         },
         {
           "name": "PFL, AFL and SOLO",
-          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. On the page of this module alone, a tap leaves a key on and a hold keeps it on only while you hold it.",
           "match": [
             "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]

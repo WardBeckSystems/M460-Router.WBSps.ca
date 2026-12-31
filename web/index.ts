@@ -36,6 +36,7 @@ import type {
   RoutingPresetName,
 } from './types.ts';
 import { escapeMarkup } from '../../src/core/escape-markup.ts';
+import { tapOrHold, type HeldKey } from '../../src/core/tap-or-hold.ts';
 import { boardSource } from '../../src/modules/board-parts.ts';
 
 export interface MountedM460Router {
@@ -170,6 +171,34 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     if (!rack) void tapBridge.syncRouting(store.getState());
   });
 
+  /** The listen keys of a strip: the action of the key, and the field of the channel that it sets. */
+  const STRIP_LISTEN_FIELDS: Record<string, 'beforeFaderListen' | 'afterFaderListen' | 'soloActive'> = { 'toggle-pfl': 'beforeFaderListen', 'toggle-channel-afl': 'afterFaderListen', 'toggle-solo': 'soloActive' };
+  /** Gives the held key of the listen key under `target`, or null: another key, or a dead key (the XTM's rack). */
+  const listenKeyAt = (target: Element): HeldKey | null => {
+    const button = target.closest<HTMLButtonElement>('[data-action]');
+    if (!button || button.disabled) return null;
+    const action = button.dataset.action ?? '', channelIndex = Number(button.dataset.channel ?? -1);
+    const destination = button.dataset.destination as DestinationIdentifier | undefined;
+    const field = STRIP_LISTEN_FIELDS[action];
+    if (field && channelIndex >= 0) {
+      return {
+        name: `m460/${channelIndex + 1}/${field}`,
+        manner: 'tap_or_hold',
+        lit: !!store.getState().channels[channelIndex]?.[field],
+        turn: (on) => store.update((state) => updateChannelStrip(state, channelIndex, (channel) => ({ ...channel, [field]: on })), false),
+      };
+    }
+    if (action === 'toggle-afl' && destination) {
+      return {
+        name: `m460/master/${destination}/afterFaderListen`,
+        manner: 'tap_or_hold',
+        lit: !!store.getState().destinations.find((master) => master.identifier === destination)?.afterFaderListen,
+        turn: (on) => store.update((state) => updateDestinationMaster(state, destination, (master) => ({ ...master, afterFaderListen: on })), false),
+      };
+    }
+    return null;
+  };
+
   // Event delegation for clicks across strips, matrix, and master bus controls.
   const onClick = (event: MouseEvent): void => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-action]');
@@ -290,36 +319,6 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
       return;
     }
 
-    if (action === 'toggle-pfl' && channelIndex >= 0) {
-      store.update((state) =>
-        updateChannelStrip(state, channelIndex, (channel) => ({
-          ...channel,
-          beforeFaderListen: !channel.beforeFaderListen,
-        }))
-      );
-      return;
-    }
-
-    if (action === 'toggle-channel-afl' && channelIndex >= 0) {
-      store.update((state) =>
-        updateChannelStrip(state, channelIndex, (channel) => ({
-          ...channel,
-          afterFaderListen: !channel.afterFaderListen,
-        }))
-      );
-      return;
-    }
-
-    if (action === 'toggle-solo' && channelIndex >= 0) {
-      store.update((state) =>
-        updateChannelStrip(state, channelIndex, (channel) => ({
-          ...channel,
-          soloActive: !channel.soloActive,
-        }))
-      );
-      return;
-    }
-
     if (action === 'toggle-channel-on' && channelIndex >= 0) {
       store.update((state) =>
         updateChannelStrip(state, channelIndex, (channel) => ({
@@ -350,16 +349,6 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
 
     if (action === 'undo') {
       store.undo();
-      return;
-    }
-
-    if (action === 'toggle-afl' && destination) {
-      store.update((state) =>
-        updateDestinationMaster(state, destination, (master) => ({
-          ...master,
-          afterFaderListen: !master.afterFaderListen,
-        }))
-      );
       return;
     }
 
@@ -484,6 +473,9 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     }
   };
 
+  // PFL, AFL and SOLO of a strip and AFL of a master: a tap latches, a hold is momentary (the console's one rule for
+  // listen keys, XTM issue 405). They make no undo step: a listen key is of the moment.
+  tapOrHold(container, listenKeyAt);
   container.addEventListener('click', onClick);
   container.addEventListener('change', onChange);
   container.addEventListener('input', onInput);
