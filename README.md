@@ -335,42 +335,7 @@ A destination collects the flows of all its crosspoints and sends them to one ou
 <!-- made:use -->
 Open the XTM at [#m460](https://xtm.wbsps.ca/#m460). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-**M460 M460 Input & Bus Assign Strip**
-
-1. PICK MIC or LINE at the input.
-2. TURN SENS for a healthy level.
-3. PUSH a BUS ASSIGN key to route.
-4. PUSH ON and raise the fader.
-5. WATCH the meter needle swing.
-
-**M460A M460A Production Input Strip**
-
-1. PUSH IN to engage the equalizer.
-2. TURN LF, MF and HF to shape.
-3. PUSH PGM or SUB 1 to assign.
-4. LISTEN to the voice on PGM.
-
-**M460M M460M Input & Equalizer Module**
-
-1. TURN HPF from OFF to roll off lows.
-2. PUSH IN for the 4-band equalizer.
-3. PUSH SR for the direct output.
-4. LISTEN as the low rumble falls away.
-
-**M460-MX M460 Crosspoint Router Matrix**
-
-1. PUSH a crosspoint key to route a channel.
-2. PICK BROADCAST or MIX-MINUS for a preset.
-3. PUSH STO and A to store a snapshot.
-4. WATCH the switch light on the M460 strip.
-
-**M460-BUS M460 Bus, Aux, Foldback & IFB Master**
-
-1. SET LEVEL on PGM, SUB, AUX and IFB.
-2. HOLD INTERRUPT on IFB 1 to talk.
-3. PICK an RTR slot for the Tap router.
-4. PUSH AFL on a destination.
-5. LISTEN on the monitor bus.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 1. On the standalone page, push **START AUDIO**.
