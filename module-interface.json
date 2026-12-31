@@ -8,8 +8,9 @@
   },
   "takes": {
     "shell": [
-      "--test",
-      "src/core/escape-markup.ts"
+      "src/core/escape-markup.ts",
+      "src/modules/board-parts.ts",
+      "src/modules/routing-board.ts"
     ],
     "otherModules": [],
     "packages": [

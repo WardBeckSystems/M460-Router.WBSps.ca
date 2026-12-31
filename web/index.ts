@@ -35,6 +35,7 @@ import type {
   RoutingPresetName,
 } from './types.ts';
 import { escapeMarkup } from '../../src/core/escape-markup.ts';
+import { boardSource } from '../../src/modules/board-parts.ts';
 
 export interface MountedM460Router {
   readonly store: ConsoleStore;
@@ -63,6 +64,24 @@ const rackModule = (model: string, units: number, does: string, inner: string, e
     ${inner}
     <div class="wbs-mod-does">${escapeMarkup(does)}</div>
   </section>`;
+
+/** Tells the circuit boards about the strips of the rack: each shows its routing there (m460-circuit.ts). */
+function shareBoards(container: HTMLElement, store: ConsoleStore, tapBridge: TapRouterBridge, tapBase: string): void {
+  boardSource({
+    root: container,
+    of: (moduleElement) => {
+      const strip = moduleElement.querySelector<HTMLElement>('[data-channel-strip]');
+      if (!strip) return null;
+      const index = Number(strip.dataset.channelStrip), channel = store.getState().channels[index]!;
+      const sourceName = (): string => {
+        const current = store.getState().channels[index]!;
+        if (current.sourceKind !== 'tap-flow') return current.sourceKind.toUpperCase();
+        return tapBridge.getSnapshot().flows.find((flow) => flow.flowIdentifier === current.tapFlowIdentifier)?.label ?? (current.tapFlowIdentifier || 'NO SOURCE');
+      };
+      return { model: channel.variant, copy: index + 1, open: async () => (await import('./m460-circuit.ts')).routingBoardExtra(store, index, tapBase, sourceName) };
+    },
+  });
+}
 
 /** Mounts the Ward-Beck M460 Console and Router inside the given container element: the standalone page, or the XTM's rack (`options.rack`). */
 export function mountM460Router(container: HTMLElement, options: MountOptions = {}): MountedM460Router {
@@ -140,10 +159,16 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     const state = store.getState();
     if (!rack) audioEngine.applyState(state);
     void tapBridge.syncRouting(state);
+    if (rack) void import('./m460-circuit.ts').then((circuit) => circuit.syncTrackFeeds(rack.tapBase, state.channels));
     renderAll();
   };
 
   const unsubscribeStore = store.subscribe(handleStateSync);
+  if (rack) {
+    // what the strips have at the start: the track feeds then follow each change (m460-circuit.ts)
+    void import('./m460-circuit.ts').then((circuit) => circuit.syncTrackFeeds(rack.tapBase, store.getState().channels));
+    shareBoards(container, store, tapBridge, rack.tapBase);
+  }
   const unsubscribeTap = tapBridge.subscribe(() => {
     renderAll();
     void tapBridge.syncRouting(store.getState());
