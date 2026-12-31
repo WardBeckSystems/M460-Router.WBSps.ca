@@ -6,92 +6,95 @@
    "unit": "api",
    "status": "skipped",
    "why": "--no-api",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "date": "2026-12-31T19:42:10Z",
+   "fingerprint": "106e7fbed0bb6af66f6866a03e6729c6471b58a5f6f9bca818ac06070935f910",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "6dbf5dc46f0ae6b0bfe29a79a34154426297514e",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "d0abfc301cbd"
+   "dependencies": "e7002c73a54f"
   },
   "checks": {
    "format": 1,
    "unit": "checks",
    "status": "pass",
    "why": "1 ran",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "date": "2026-12-31T23:44:27Z",
+   "fingerprint": "106e7fbed0bb6af66f6866a03e6729c6471b58a5f6f9bca818ac06070935f910",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "6dbf5dc46f0ae6b0bfe29a79a34154426297514e",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "d0abfc301cbd"
+   "dependencies": "e7002c73a54f"
   },
   "golden": {
    "format": 1,
    "unit": "golden",
    "status": "skipped",
    "why": "no views listed",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "date": "2026-12-31T23:44:27Z",
+   "fingerprint": "106e7fbed0bb6af66f6866a03e6729c6471b58a5f6f9bca818ac06070935f910",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "6dbf5dc46f0ae6b0bfe29a79a34154426297514e",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "d0abfc301cbd"
+   "dependencies": "e7002c73a54f"
   },
   "links": {
    "format": 1,
    "unit": "links",
    "status": "pass",
-   "why": "6 pages, 21 links, external skipped",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "why": "7 pages (built-in check: relative paths; no anchors, no outside hosts)",
+   "date": "2026-12-31T23:44:27Z",
+   "fingerprint": "106e7fbed0bb6af66f6866a03e6729c6471b58a5f6f9bca818ac06070935f910",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "6dbf5dc46f0ae6b0bfe29a79a34154426297514e",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "d0abfc301cbd"
+   "dependencies": "e7002c73a54f"
   },
   "rust": {
    "format": 1,
    "unit": "rust",
    "status": "skipped",
    "why": "--no-rust",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "8afe29298e9b719392934a081deba7f00b0e9defc6a041db65a9627182497ef3",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "70c26d38a0d175b80bff8632779fb17661a1bc0b",
+   "date": "2026-12-31T19:42:10Z",
+   "fingerprint": "106e7fbed0bb6af66f6866a03e6729c6471b58a5f6f9bca818ac06070935f910",
+   "shellCommit": "d7595f9c8616b9f7eef14dcadcb651ff5351822b",
+   "moduleCommit": "6dbf5dc46f0ae6b0bfe29a79a34154426297514e",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "d0abfc301cbd"
+   "dependencies": "e7002c73a54f"
   }
  },
  "sets": {
-  "d0abfc301cbd": [
+  "e7002c73a54f": [
    "SUB MODULE - M460-Router.WBSps.ca/.gitignore",
    "SUB MODULE - M460-Router.WBSps.ca/README.md",
    "SUB MODULE - M460-Router.WBSps.ca/SBOM.md",
    "SUB MODULE - M460-Router.WBSps.ca/TEST.md",
-   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/index-ClC0wW-l.js",
-   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/index-DjmJlUbN.css",
+   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/index-BI_rOE8f.js",
+   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/index-BiyplhMC.css",
+   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/m460-circuit-CVmqaZdf.js",
+   "SUB MODULE - M460-Router.WBSps.ca/dist/assets/m460-circuit-DO8snNhx.css",
    "SUB MODULE - M460-Router.WBSps.ca/dist/index.html",
    "SUB MODULE - M460-Router.WBSps.ca/index.html",
+   "SUB MODULE - M460-Router.WBSps.ca/manual.json",
    "SUB MODULE - M460-Router.WBSps.ca/midi/README.md",
    "SUB MODULE - M460-Router.WBSps.ca/midi/profile.json",
    "SUB MODULE - M460-Router.WBSps.ca/module-interface.json",
@@ -106,10 +109,12 @@
    "SUB MODULE - M460-Router.WBSps.ca/web/audio-engine.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/controls.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/index.ts",
+   "SUB MODULE - M460-Router.WBSps.ca/web/m460-circuit.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/m460-router.css",
    "SUB MODULE - M460-Router.WBSps.ca/web/m460-strip.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/main.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/master-buses.ts",
+   "SUB MODULE - M460-Router.WBSps.ca/web/rack-routing.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/router-matrix.ts",
    "SUB MODULE - M460-Router.WBSps.ca/web/standalone.css",
    "SUB MODULE - M460-Router.WBSps.ca/web/state.ts",
