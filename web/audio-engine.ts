@@ -46,6 +46,8 @@ interface ChannelAudioNodes {
   panner: StereoPannerNode;
   postFaderTap: GainNode;
   channelAnalyser: AnalyserNode;
+  /** After the fader and PAN, onto the AFL (after-fader listen) bus. */
+  channelListenSend: GainNode;
   beforeFaderListenSend: GainNode;
   beforeSends: Record<DestinationIdentifier, GainNode>;
   postSends: Record<DestinationIdentifier, GainNode>;
@@ -192,7 +194,8 @@ export class M460AudioEngine {
 
     const anySolo = state.channels.some((channel) => channel.soloActive);
     const anyBeforeFaderListen = state.channels.some((channel) => channel.beforeFaderListen);
-    const anyAfterFaderListen = state.destinations.some((destination) => destination.afterFaderListen);
+    const anyAfterFaderListen = state.destinations.some((destination) => destination.afterFaderListen)
+      || state.channels.some((channel) => channel.afterFaderListen);
 
     for (let channelIndex = 0; channelIndex < state.channels.length; channelIndex += 1) {
       const channelState = state.channels[channelIndex];
@@ -242,6 +245,7 @@ export class M460AudioEngine {
       nodes.panner.pan.setTargetAtTime(channelState.panEnabled ? channelState.panPosition : 0, now, RAMP_SECONDS);
 
       nodes.beforeFaderListenSend.gain.setTargetAtTime(channelState.beforeFaderListen ? 1 : 0, now, RAMP_SECONDS);
+      nodes.channelListenSend.gain.setTargetAtTime(channelState.afterFaderListen ? 1 : 0, now, RAMP_SECONDS);
 
       for (const descriptor of DESTINATIONS) {
         const identifier = descriptor.identifier;
@@ -443,6 +447,8 @@ export class M460AudioEngine {
       channelAnalyser.fftSize = 256;
       const beforeFaderListenSend = audioContext.createGain();
       beforeFaderListenSend.gain.value = 0;
+      const channelListenSend = audioContext.createGain();
+      channelListenSend.gain.value = 0;
 
       inputGain.connect(phaseGain);
       phaseGain.connect(highPassFilter);
@@ -457,6 +463,8 @@ export class M460AudioEngine {
       channelFader.connect(panner);
       panner.connect(postFaderTap);
       postFaderTap.connect(channelAnalyser);
+      postFaderTap.connect(channelListenSend);
+      channelListenSend.connect(afterFaderListenBus);
 
       const beforeSends = {} as Record<DestinationIdentifier, GainNode>;
       const postSends = {} as Record<DestinationIdentifier, GainNode>;
@@ -495,6 +503,7 @@ export class M460AudioEngine {
         postFaderTap,
         channelAnalyser,
         beforeFaderListenSend,
+        channelListenSend,
         beforeSends,
         postSends,
       });

@@ -28,7 +28,7 @@ const DIM_DEPTH_OPTIONS: readonly { readonly decibels: number; readonly label: s
 ];
 
 /** Renders one master destination card (Program, Subgroup, Auxiliary, Foldback, or interruptible foldback). */
-function renderDestinationCard(master: DestinationMasterState, assignedChannels: number): string {
+function renderDestinationCard(master: DestinationMasterState, assignedChannels: number, listenActs: boolean): string {
   const decibels = faderPositionToDecibels(master.level);
   const capTone: 'red' | 'amber' | 'blue' | 'white' =
     master.identifier === 'program'
@@ -83,10 +83,10 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
       <div class="m460-dest-controls">
         ${masterKnob}
         <div class="m460-dest-buttons">
-          <button type="button" class="m460-cue-key${master.afterFaderListen ? ' lit-amber' : ''}"
+          <button type="button" class="m460-cue-key${listenActs && master.afterFaderListen ? ' lit-amber' : ''}"
             data-action="toggle-afl" data-destination="${master.identifier}"
-            aria-pressed="${master.afterFaderListen ? 'true' : 'false'}"
-            title="After-Fader Listen on monitor bus">AFL</button>
+            aria-pressed="${listenActs && master.afterFaderListen ? 'true' : 'false'}"
+            title="${listenActs ? 'After-Fader Listen on monitor bus' : 'Not acting: this M460 makes routes only'}"${listenActs ? '' : ' disabled'}>AFL</button>
           <button type="button" class="m460-cue-key${master.muted ? ' lit-red' : ''}"
             data-action="toggle-dest-mute" data-destination="${master.identifier}"
             aria-pressed="${master.muted ? 'true' : 'false'}"
@@ -102,7 +102,7 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
 }
 
 /** Renders the complete M460-BUS master output, control-room monitor, and talkback module. */
-export function renderMasterBuses(state: ConsoleState): string {
+export function renderMasterBuses(state: ConsoleState, listenActs: boolean): string {
   const sections = GROUP_SECTIONS.map((section) => {
     const cards = state.destinations
       .filter((master) => master.group === section.group)
@@ -110,7 +110,7 @@ export function renderMasterBuses(state: ConsoleState): string {
         const assignedCount = state.channels.filter(
           (channel) => channel.busAssignments[master.identifier]
         ).length;
-        return renderDestinationCard(master, assignedCount);
+        return renderDestinationCard(master, assignedCount, listenActs);
       })
       .join('');
     return `
@@ -139,8 +139,11 @@ export function renderMasterBuses(state: ConsoleState): string {
   });
 
   const listeningLabel = (() => {
+    if (!listenActs) return 'PFL · AFL: NOT ACTING HERE';
     const beforeChannel = state.channels.find((channel) => channel.beforeFaderListen);
     if (beforeChannel) return `PFL: CH ${beforeChannel.channelNumber} (${beforeChannel.label})`;
+    const afterChannel = state.channels.find((channel) => channel.afterFaderListen);
+    if (afterChannel) return `AFL: CH ${afterChannel.channelNumber} (${afterChannel.label})`;
     const afterBus = state.destinations.find((master) => master.afterFaderListen);
     if (afterBus) return `AFL: ${afterBus.shortLabel}`;
     return 'MONITOR: PGM STEREO';

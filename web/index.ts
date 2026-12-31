@@ -86,15 +86,15 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     const state = store.getState();
     const tapSnapshot = tapBridge.getSnapshot();
     const stripsMarkup = state.channels
-      .map((channel, index) => renderChannelStrip(channel, index, tapSnapshot.flows))
+      .map((channel, index) => renderChannelStrip(channel, index, tapSnapshot.flows, !rack))
       .join('');
 
     if (rack) {
       // the rack: one module for each strip, then the matrix and the master (each with its model on the top)
       const strips = state.channels
-        .map((channel, index) => rackModule(channel.variant, 2, RACK_DOES[channel.variant] ?? 'INPUT', renderChannelStrip(channel, index, tapSnapshot.flows), 'm460-rack-strip'))
+        .map((channel, index) => rackModule(channel.variant, 2, RACK_DOES[channel.variant] ?? 'INPUT', renderChannelStrip(channel, index, tapSnapshot.flows, !rack), 'm460-rack-strip'))
         .join('');
-      container.innerHTML = `<div class="wbs-bay m460-rack-bay" data-view="split">${strips}${rackModule('M460-MX', 5, 'ROUTER MATRIX', renderRouterMatrix(state, store.canUndo()), 'm460-rack-matrix')}${rackModule('M460-BUS', 5, 'BUS & IFB MASTER', renderMasterBuses(state), 'm460-rack-master')}</div>`;
+      container.innerHTML = `<div class="wbs-bay m460-rack-bay" data-view="split">${strips}${rackModule('M460-MX', 5, 'ROUTER MATRIX', renderRouterMatrix(state, store.canUndo()), 'm460-rack-matrix')}${rackModule('M460-BUS', 5, 'BUS & IFB MASTER', renderMasterBuses(state, !rack), 'm460-rack-master')}</div>`;
       return;
     }
 
@@ -130,7 +130,7 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
           <div class="m460-console-bay" aria-label="M460 Input Channels">${stripsMarkup}</div>
           <div class="m460-router-bay">
             ${renderRouterMatrix(state, store.canUndo())}
-            ${renderMasterBuses(state)}
+            ${renderMasterBuses(state, !rack)}
           </div>
         </main>
       </div>`;
@@ -279,6 +279,16 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
       return;
     }
 
+    if (action === 'toggle-channel-afl' && channelIndex >= 0) {
+      store.update((state) =>
+        updateChannelStrip(state, channelIndex, (channel) => ({
+          ...channel,
+          afterFaderListen: !channel.afterFaderListen,
+        }))
+      );
+      return;
+    }
+
     if (action === 'toggle-solo' && channelIndex >= 0) {
       store.update((state) =>
         updateChannelStrip(state, channelIndex, (channel) => ({
@@ -376,7 +386,7 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     if (action === 'clear-listen') {
       store.update((state) => ({
         ...state,
-        channels: state.channels.map((channel) => ({ ...channel, beforeFaderListen: false, soloActive: false })),
+        channels: state.channels.map((channel) => ({ ...channel, beforeFaderListen: false, afterFaderListen: false, soloActive: false })),
         destinations: state.destinations.map((master) => ({ ...master, afterFaderListen: false })),
       }));
     }

@@ -791,9 +791,13 @@
 }
 
 /* ---- Cue, Solo, Channel ON & Scribble Masking Tape ---- */
+/* The keys of a console that hears nothing (the XTM's rack) are dead, and say so. */
+.m460-cue-key:disabled { opacity: 0.35; cursor: default; }
+.m460-not-acting { display: block; text-align: center; font-size: 0.55rem; font-weight: 700; color: #ffc130; }
+
 .m460-transport-keys {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 4px;
   padding: 0 6px;
 }

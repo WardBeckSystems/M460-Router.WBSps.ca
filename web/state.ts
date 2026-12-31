@@ -182,6 +182,7 @@ export function createDefaultChannel(channelIndex: number): ChannelStripState {
     channelOn: channelIndex === 0 || channelIndex === 2 || channelIndex === 4 || channelIndex === 6,
     beforeFaderListen: false,
     soloActive: false,
+    afterFaderListen: false,
     busAssignments,
     sendControls,
   };
