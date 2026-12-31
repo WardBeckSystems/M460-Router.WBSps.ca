@@ -1,0 +1,810 @@
+{
+  "modules": [
+    {
+      "model": "M460",
+      "name": "M460 Input & Bus Assign Strip",
+      "purpose": "This strip routes one flow to up to thirteen destinations with one key each. Use it for a source that needs no tone control, such as a remote line.",
+      "works": "The M460 is the plain variant: it has no equalizer, and shows PREAMP ONLY. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit.",
+      "controls": [
+        {
+          "name": "PGM, SUB 1 to SUB 4",
+          "does": "Connect the channel to that destination, or disconnect it. PGM is the programme.",
+          "match": [
+            ".m460-rect-white"
+          ]
+        },
+        {
+          "name": "AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2",
+          "does": "Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter.",
+          "match": [
+            ".m460-rect-yellow"
+          ]
+        },
+        {
+          "name": "M460, M460A, M460M",
+          "does": "Turn this strip into one of the other two variants. The routes stay.",
+          "match": [
+            ".m460-variant-bar"
+          ]
+        },
+        {
+          "name": "Input list",
+          "does": "Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route.",
+          "match": [
+            "[data-action=\"set-source\"]"
+          ]
+        },
+        {
+          "name": "PICK TAP FLOW",
+          "does": "Selects the flow of the Audio Tap that the channel routes.",
+          "match": [
+            "[data-action=\"set-tap-flow\"]"
+          ]
+        },
+        {
+          "name": "OFF, MIC, PAD, LINE",
+          "does": "Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket.",
+          "match": [
+            ".m460-mode-bar"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes.",
+          "match": [
+            "[data-knob=\"gain\"]"
+          ]
+        },
+        {
+          "name": "HPF",
+          "does": "Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here.",
+          "match": [
+            "[data-knob=\"hpf\"]"
+          ]
+        },
+        {
+          "name": "Ø",
+          "does": "Marks the polarity as reversed. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-phase\"]"
+          ]
+        },
+        {
+          "name": "HP",
+          "does": "Marks the high-pass filter as on. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-hpf\"]"
+          ]
+        },
+        {
+          "name": "PREAMP ONLY",
+          "does": "Tells you that this variant has no equalizer.",
+          "match": [
+            ".m460-block-title"
+          ]
+        },
+        {
+          "name": "SEND LEVELS",
+          "does": "Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here.",
+          "match": [
+            "[data-knob=\"send-level\"]"
+          ]
+        },
+        {
+          "name": "PAN",
+          "does": "The knob shows the place from left to right, and its key puts it in or out. They change no sound here.",
+          "match": [
+            "[data-knob=\"pan\"]",
+            "[data-action=\"toggle-pan\"]"
+          ]
+        },
+        {
+          "name": "Meter",
+          "does": "Stays at rest in this bucket, because the sound does not pass through the module.",
+          "match": [
+            ".m460-meter-slot",
+            ".m460-vu"
+          ]
+        },
+        {
+          "name": "Fader",
+          "does": "Shows a level from off to +10 dB. It changes no sound here.",
+          "match": [
+            ".m460-fader-input"
+          ]
+        },
+        {
+          "name": "PFL and SOLO",
+          "does": "Light when you push them. They change no sound here.",
+          "match": [
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+          ]
+        },
+        {
+          "name": "CH ON",
+          "does": "Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on.",
+          "match": [
+            ".m460-chon-key"
+          ]
+        },
+        {
+          "name": "Tape",
+          "does": "Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name.",
+          "match": [
+            ".m460-scribble-tape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "send a remote line to the programme",
+          "steps": [
+            "Select TAP MXL FLOW in the input list.",
+            "Pick the flow of the line at PICK TAP FLOW.",
+            "Push PGM until it lights.",
+            "Push CH ON until it lights."
+          ],
+          "result": "The flow comes out of the router output of PGM. At the start this is RTR 1."
+        },
+        {
+          "title": "stop all the routes of a channel",
+          "steps": [
+            "Push CH ON until it is dark.",
+            "Look at the crosspoint matrix."
+          ],
+          "result": "The flow leaves all destinations. The keys keep their positions for later."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "PGM is lit, but no sound comes out.",
+          "cause": "The input is not TAP MXL FLOW, or CH ON is out.",
+          "remedy": "Set the input list, pick a flow and push CH ON."
+        },
+        {
+          "sign": "SENS and the fader do not change the level.",
+          "cause": "The module makes routes and does not process sound.",
+          "remedy": "Set the level at the sender, or on a channel of the FADERS bucket."
+        }
+      ],
+      "notes": [
+        "The strip has eight positions. Channels 6 and 7, REMOTE 1 and REMOTE 2, start with this variant."
+      ]
+    },
+    {
+      "model": "M460A",
+      "name": "M460A Production Input Strip",
+      "purpose": "This strip routes a source to the programme, the sub groups, the aux buses, the foldback and the IFB. It is for a production desk with guests and playback.",
+      "works": "The M460A differs from the M460 by the three bands of its equalizer: LF, MF and HF. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit. The equalizer is a picture of the unit and does not process the sound.",
+      "controls": [
+        {
+          "name": "PGM, SUB 1 to SUB 4",
+          "does": "Connect the channel to that destination, or disconnect it. PGM is the programme.",
+          "match": [
+            ".m460-rect-white"
+          ]
+        },
+        {
+          "name": "AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2",
+          "does": "Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter.",
+          "match": [
+            ".m460-rect-yellow"
+          ]
+        },
+        {
+          "name": "M460, M460A, M460M",
+          "does": "Turn this strip into one of the other two variants. The routes stay.",
+          "match": [
+            ".m460-variant-bar"
+          ]
+        },
+        {
+          "name": "Input list",
+          "does": "Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route.",
+          "match": [
+            "[data-action=\"set-source\"]"
+          ]
+        },
+        {
+          "name": "PICK TAP FLOW",
+          "does": "Selects the flow of the Audio Tap that the channel routes.",
+          "match": [
+            "[data-action=\"set-tap-flow\"]"
+          ]
+        },
+        {
+          "name": "OFF, MIC, PAD, LINE",
+          "does": "Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket.",
+          "match": [
+            ".m460-mode-bar"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes.",
+          "match": [
+            "[data-knob=\"gain\"]"
+          ]
+        },
+        {
+          "name": "HPF",
+          "does": "Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here.",
+          "match": [
+            "[data-knob=\"hpf\"]"
+          ]
+        },
+        {
+          "name": "Ø",
+          "does": "Marks the polarity as reversed. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-phase\"]"
+          ]
+        },
+        {
+          "name": "HP",
+          "does": "Marks the high-pass filter as on. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-hpf\"]"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "Puts the equalizer in or out on the face. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-eq\"]"
+          ]
+        },
+        {
+          "name": "LF, MF and HF",
+          "does": "Show three bands of ±12 dB: a shelf at 100 Hz, a bell at 2.8 kHz and a shelf at 9.5 kHz. They change no sound here.",
+          "match": [
+            "[data-knob^=\"eq\"]"
+          ]
+        },
+        {
+          "name": "SEND LEVELS",
+          "does": "Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here.",
+          "match": [
+            "[data-knob=\"send-level\"]"
+          ]
+        },
+        {
+          "name": "PAN",
+          "does": "The knob shows the place from left to right, and its key puts it in or out. They change no sound here.",
+          "match": [
+            "[data-knob=\"pan\"]",
+            "[data-action=\"toggle-pan\"]"
+          ]
+        },
+        {
+          "name": "Meter",
+          "does": "Stays at rest in this bucket, because the sound does not pass through the module.",
+          "match": [
+            ".m460-meter-slot",
+            ".m460-vu"
+          ]
+        },
+        {
+          "name": "Fader",
+          "does": "Shows a level from off to +10 dB. It changes no sound here.",
+          "match": [
+            ".m460-fader-input"
+          ]
+        },
+        {
+          "name": "PFL and SOLO",
+          "does": "Light when you push them. They change no sound here.",
+          "match": [
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+          ]
+        },
+        {
+          "name": "CH ON",
+          "does": "Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on.",
+          "match": [
+            ".m460-chon-key"
+          ]
+        },
+        {
+          "name": "Tape",
+          "does": "Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name.",
+          "match": [
+            ".m460-scribble-tape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "give a guest a foldback of the host",
+          "steps": [
+            "Go to the strip of the host.",
+            "Push FB 1 until it lights.",
+            "Make sure that CH ON of the host is lit.",
+            "Pick the router output of FB 1 as the source of the guest's headphones."
+          ],
+          "result": "The guest hears the host, and the programme route does not change."
+        },
+        {
+          "title": "name a channel",
+          "steps": [
+            "Click the tape at the bottom.",
+            "Write the name of the guest.",
+            "Look at the same row of the crosspoint matrix."
+          ],
+          "result": "The strip and the matrix show the same name."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The guest hears nothing in FB 1.",
+          "cause": "The channel is off, or the destination is muted.",
+          "remedy": "Push CH ON, and look at MUTE of FB 1 on the bus master module."
+        },
+        {
+          "sign": "The equalizer makes no difference.",
+          "cause": "The strip does not process sound.",
+          "remedy": "Use the equalizer of the CONSOLE EQ bucket on a console channel."
+        }
+      ],
+      "notes": [
+        "GUEST A, GUEST B and PLAYBACK start with this variant."
+      ]
+    },
+    {
+      "model": "M460M",
+      "name": "M460M Input & Equalizer Module",
+      "purpose": "This strip routes the microphones of the hosts to their destinations. It has the largest set of controls of the three variants.",
+      "works": "The M460M has four equalizer bands and an SR key, and the other variants do not. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit. The bands and SR show their positions only.",
+      "controls": [
+        {
+          "name": "PGM, SUB 1 to SUB 4",
+          "does": "Connect the channel to that destination, or disconnect it. PGM is the programme.",
+          "match": [
+            ".m460-rect-white"
+          ]
+        },
+        {
+          "name": "AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2",
+          "does": "Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter.",
+          "match": [
+            ".m460-rect-yellow"
+          ]
+        },
+        {
+          "name": "M460, M460A, M460M",
+          "does": "Turn this strip into one of the other two variants. The routes stay.",
+          "match": [
+            ".m460-variant-bar"
+          ]
+        },
+        {
+          "name": "Input list",
+          "does": "Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route.",
+          "match": [
+            "[data-action=\"set-source\"]"
+          ]
+        },
+        {
+          "name": "PICK TAP FLOW",
+          "does": "Selects the flow of the Audio Tap that the channel routes.",
+          "match": [
+            "[data-action=\"set-tap-flow\"]"
+          ]
+        },
+        {
+          "name": "OFF, MIC, PAD, LINE",
+          "does": "Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket.",
+          "match": [
+            ".m460-mode-bar"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes.",
+          "match": [
+            "[data-knob=\"gain\"]"
+          ]
+        },
+        {
+          "name": "HPF",
+          "does": "Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here.",
+          "match": [
+            "[data-knob=\"hpf\"]"
+          ]
+        },
+        {
+          "name": "Ø",
+          "does": "Marks the polarity as reversed. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-phase\"]"
+          ]
+        },
+        {
+          "name": "HP",
+          "does": "Marks the high-pass filter as on. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-hpf\"]"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "Puts the equalizer in or out on the face. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-eq\"]"
+          ]
+        },
+        {
+          "name": "LF, LMF, HMF and HF",
+          "does": "Show four bands of ±12 dB. The lower middle band is at 600 Hz. They change no sound here.",
+          "match": [
+            "[data-knob^=\"eq\"]"
+          ]
+        },
+        {
+          "name": "SR",
+          "does": "Lights when you push it. It has no action.",
+          "match": [
+            "[data-action=\"toggle-direct-out\"]"
+          ]
+        },
+        {
+          "name": "SEND LEVELS",
+          "does": "Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here.",
+          "match": [
+            "[data-knob=\"send-level\"]"
+          ]
+        },
+        {
+          "name": "PAN",
+          "does": "The knob shows the place from left to right, and its key puts it in or out. They change no sound here.",
+          "match": [
+            "[data-knob=\"pan\"]",
+            "[data-action=\"toggle-pan\"]"
+          ]
+        },
+        {
+          "name": "Meter",
+          "does": "Stays at rest in this bucket, because the sound does not pass through the module.",
+          "match": [
+            ".m460-meter-slot",
+            ".m460-vu"
+          ]
+        },
+        {
+          "name": "Fader",
+          "does": "Shows a level from off to +10 dB. It changes no sound here.",
+          "match": [
+            ".m460-fader-input"
+          ]
+        },
+        {
+          "name": "PFL and SOLO",
+          "does": "Light when you push them. They change no sound here.",
+          "match": [
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+          ]
+        },
+        {
+          "name": "CH ON",
+          "does": "Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on.",
+          "match": [
+            ".m460-chon-key"
+          ]
+        },
+        {
+          "name": "Tape",
+          "does": "Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name.",
+          "match": [
+            ".m460-scribble-tape"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "put the host on the programme and in the ear of a remote",
+          "steps": [
+            "Select TAP MXL FLOW and pick the flow of the microphone.",
+            "Push PGM and IFB 1 until they light.",
+            "Push CH ON until it lights."
+          ],
+          "result": "The host is on the programme output and on the IFB 1 output."
+        },
+        {
+          "title": "change a strip to another variant",
+          "steps": [
+            "Push M460A or M460 at the variant keys.",
+            "Look at the equalizer part of the strip."
+          ],
+          "result": "The strip shows the other controls. Its flow and its routes stay."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The host is not on the programme.",
+          "cause": "The input list still shows a test signal or MIC INPUT.",
+          "remedy": "Select TAP MXL FLOW. Then pick the flow of the microphone."
+        },
+        {
+          "sign": "HMF turns, but you hear no change.",
+          "cause": "The bands have no effect on a routed flow.",
+          "remedy": "Use a channel of the FADERS bucket when you need an equalizer."
+        }
+      ],
+      "notes": [
+        "HOST 1, HOST 2 and STINGERS start with this variant."
+      ]
+    },
+    {
+      "model": "M460-MX",
+      "name": "M460 Crosspoint Router Matrix",
+      "purpose": "The matrix shows all the routes of the eight channels at one time. Use it to make or remove a route with one push, and to change the whole set with a preset or a memory.",
+      "works": "Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The Audio Tap gets each change and routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.",
+      "controls": [
+        {
+          "name": "BROADCAST",
+          "does": "Sets a start routing for a broadcast.",
+          "match": [
+            "[data-preset=\"broadcast\"]"
+          ]
+        },
+        {
+          "name": "MIX-MINUS",
+          "does": "Sends all channels but CH 5 to IFB 1, and all channels but CH 6 to IFB 2. Thus a remote guest does not hear the own voice.",
+          "match": [
+            "[data-preset=\"mix-minus\"]"
+          ]
+        },
+        {
+          "name": "1:1 DIRECT",
+          "does": "Sends each channel to one destination of its own: CH 1 to SUB 1, up to CH 8 to AUX 4.",
+          "match": [
+            "[data-preset=\"one-to-one\"]"
+          ]
+        },
+        {
+          "name": "ALL PGM",
+          "does": "Sends all channels to the programme.",
+          "match": [
+            "[data-preset=\"all-program\"]"
+          ]
+        },
+        {
+          "name": "CLEAR",
+          "does": "Removes all connections.",
+          "match": [
+            "[data-preset=\"clear\"]"
+          ]
+        },
+        {
+          "name": "MEM A to MEM D",
+          "does": "Bring back a stored set of strips and destinations. A memory with contents is lit.",
+          "match": [
+            "[data-action=\"recall-snapshot\"]"
+          ]
+        },
+        {
+          "name": "STO",
+          "does": "Stores the present set in the memory beside it.",
+          "match": [
+            "[data-action=\"save-snapshot\"]"
+          ]
+        },
+        {
+          "name": "UNDO",
+          "does": "Takes back the last change, 40 steps at most. Control + Z does the same.",
+          "match": [
+            "[data-action=\"undo\"]"
+          ]
+        },
+        {
+          "name": "XPT counter",
+          "does": "Shows how many crosspoints are on.",
+          "match": [
+            ".m460-dot-counter"
+          ]
+        },
+        {
+          "name": "Row heads",
+          "does": "Show the number, the name and the variant of the channel, with a lamp.",
+          "match": [
+            ".m460-mx-signal-led"
+          ]
+        },
+        {
+          "name": "Crosspoint keys",
+          "does": "Connect or disconnect a channel and a destination. A key shows ON, or P (before the fader) or F (after the fader) for a send.",
+          "match": [
+            ".m460-xpt-key"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "send clean returns to two remote guests",
+          "steps": [
+            "Put the first guest on CH 5 and the second on CH 6.",
+            "Push MIX-MINUS.",
+            "Send the router output of IFB 1 to the first guest.",
+            "Select a router output for IFB 2 on the bus master module.",
+            "Send that output to the second guest."
+          ],
+          "result": "Each guest hears all channels but the own one."
+        },
+        {
+          "title": "keep a routing and bring it back",
+          "steps": [
+            "Make the routes that you need.",
+            "Push STO beside MEM A.",
+            "Make sure that MEM A is lit.",
+            "Push MEM A when you need the routes again."
+          ],
+          "result": "The strips and destinations are as they were when you pushed STO."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "All routes changed with one push.",
+          "cause": "Somebody pushed a preset key.",
+          "remedy": "Push UNDO until the routes are back."
+        },
+        {
+          "sign": "A crosspoint is lit, but the output is silent.",
+          "cause": "The channel is off or has no flow, or the destination is muted.",
+          "remedy": "Look at CH ON, at PICK TAP FLOW and at MUTE."
+        },
+        {
+          "sign": "The outputs of the ROUTER changed when you opened this bucket.",
+          "cause": "The module sends its complete routing for router outputs 1 to 12 when it starts.",
+          "remedy": "Set the RTR lists of the destinations to LOCAL when you use the ROUTER by itself."
+        }
+      ],
+      "notes": [
+        "Router outputs 1 to 12 belong to this module while its destinations use them."
+      ]
+    },
+    {
+      "model": "M460-BUS",
+      "name": "M460 Bus, Aux, Foldback & IFB Master",
+      "purpose": "This module has a card for each of the thirteen destinations. Use it to select the router output of a destination and to mute the destination.",
+      "works": "A destination collects the flows of all its crosspoints and sends them to one output of the ROUTER, RTR 1 to RTR 12. MUTE takes all inputs away from that output. The other controls belong to the monitoring of the unit. In this bucket they keep their positions, but the meters rest and the levels change no sound.",
+      "controls": [
+        {
+          "name": "CONTROL ROOM meter",
+          "does": "Stays at rest in this bucket.",
+          "match": [
+            "[data-meter-id=\"monitor-bus\"]"
+          ]
+        },
+        {
+          "name": "Status line",
+          "does": "Shows what the control room part listens to.",
+          "match": [
+            ".m460-cr-status"
+          ]
+        },
+        {
+          "name": "MON LVL",
+          "does": "Shows the level of the monitor. It changes no sound here.",
+          "match": [
+            "[data-knob=\"monitor-level\"]"
+          ]
+        },
+        {
+          "name": "TB LVL",
+          "does": "Shows the level of the talkback. It starts at 80 % and changes no sound here.",
+          "match": [
+            "[data-knob=\"talkback-level\"]"
+          ]
+        },
+        {
+          "name": "DIM -18",
+          "does": "Lights when you push it. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-monitor-dim\"]"
+          ]
+        },
+        {
+          "name": "TB → FB 1/2",
+          "does": "Lights when you push it. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-tb-foldback\"]"
+          ]
+        },
+        {
+          "name": "CLEAR PFL/AFL",
+          "does": "Puts out all the PFL and AFL keys.",
+          "match": [
+            "[data-action=\"clear-listen\"]"
+          ]
+        },
+        {
+          "name": "IN counter",
+          "does": "Shows how many channels go to the destination.",
+          "match": [
+            ".m460-dest-count"
+          ]
+        },
+        {
+          "name": "LEVEL",
+          "does": "Shows the level of the destination. It changes no sound here. A double-click sets the start value.",
+          "match": [
+            "[data-knob=\"master-level\"]"
+          ]
+        },
+        {
+          "name": "AFL",
+          "does": "Lights when you push it. It changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-afl\"]"
+          ]
+        },
+        {
+          "name": "MUTE",
+          "does": "Takes all inputs away from the router output of the destination.",
+          "match": [
+            "[data-action=\"toggle-dest-mute\"]"
+          ]
+        },
+        {
+          "name": "RTR list",
+          "does": "Selects the router output of the destination: LOCAL (none) or RTR 1 to RTR 12. PGM starts on RTR 1, IFB 1 on RTR 12 and IFB 2 on LOCAL.",
+          "match": [
+            "[data-action=\"set-tap-output\"]"
+          ]
+        },
+        {
+          "name": "INTERRUPT",
+          "does": "Shows TALKING while it is in. It stays in until you push it again, and changes no sound here.",
+          "match": [
+            "[data-action=\"toggle-ifb-interrupt\"]"
+          ]
+        },
+        {
+          "name": "-12, -18, -24, CUT",
+          "does": "Select how far the programme goes down in an interrupt. They start at −18 dB and change no sound here.",
+          "match": [
+            ".m460-dim-bar"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "take a destination to a router output",
+          "steps": [
+            "Find the card of the destination.",
+            "Select a free RTR number in its list.",
+            "Make sure that MUTE is dark.",
+            "Look at the IN counter: it must show 1 or more.",
+            "Open the ROUTER bucket and listen to that output."
+          ],
+          "result": "The output carries all the channels of the destination."
+        },
+        {
+          "title": "silence one destination",
+          "steps": [
+            "Push MUTE on its card.",
+            "Make sure that the key is lit."
+          ],
+          "result": "The router output has no input. The crosspoints stay as they are."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "IFB 2 has crosspoints, but no output has its sound.",
+          "cause": "IFB 2 starts on LOCAL.",
+          "remedy": "Select a free RTR number in its list."
+        },
+        {
+          "sign": "Two destinations come out of one output.",
+          "cause": "They have the same RTR number.",
+          "remedy": "Give each destination its own number."
+        },
+        {
+          "sign": "INTERRUPT is lit, but the talkback is not heard.",
+          "cause": "The interrupt has no effect on a routed flow.",
+          "remedy": "Use an IFB module of the COMS buckets for a talkback into an ear."
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,312 @@ The module runs in two ways:
 | **XTM rack** | The XTM (Ward-Beck console), group **MIXERS**, view **M460** | The Audio Tap only. The browser makes no sound and the needles do not move. |
 | **Standalone page** | `http://localhost:4600`, or the files in `dist/` | The browser DSP (digital signal processing) engine. The Audio Tap is optional. |
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+- M460 M460 Input & Bus Assign Strip
+- M460A M460A Production Input Strip
+- M460M M460M Input & Equalizer Module
+- M460-MX M460 Crosspoint Router Matrix
+- M460-BUS M460 Bus, Aux, Foldback & IFB Master
+
+### M460 M460 Input & Bus Assign Strip
+
+#### What it is for
+
+This strip routes one flow to up to thirteen destinations with one key each. Use it for a source that needs no tone control, such as a remote line.
+
+#### How it works
+
+The M460 is the plain variant: it has no equalizer, and shows PREAMP ONLY. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **PGM, SUB 1 to SUB 4** | Connect the channel to that destination, or disconnect it. PGM is the programme. |
+| 2 | **AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2** | Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter. |
+| 3 | **M460, M460A, M460M** | Turn this strip into one of the other two variants. The routes stay. |
+| 4 | **Input list** | Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route. |
+| 5 | **PICK TAP FLOW** | Selects the flow of the Audio Tap that the channel routes. |
+| 6 | **OFF, MIC, PAD, LINE** | Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket. |
+| 7 | **SENS** | Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes. |
+| 8 | **HPF** | Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here. |
+| 9 | **Ø** | Marks the polarity as reversed. It changes no sound here. |
+| 10 | **HP** | Marks the high-pass filter as on. It changes no sound here. |
+| 11 | **PREAMP ONLY** | Tells you that this variant has no equalizer. |
+| 12 | **SEND LEVELS** | Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here. |
+| 13 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
+| 14 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
+| 15 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
+| 16 | **PFL and SOLO** | Light when you push them. They change no sound here. |
+| 17 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 18 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+
+#### How to send a remote line to the programme
+
+1. Select TAP MXL FLOW in the input list.
+2. Pick the flow of the line at PICK TAP FLOW.
+3. Push PGM until it lights.
+4. Push CH ON until it lights.
+
+**Result:** The flow comes out of the router output of PGM. At the start this is RTR 1.
+
+#### How to stop all the routes of a channel
+
+1. Push CH ON until it is dark.
+2. Look at the crosspoint matrix.
+
+**Result:** The flow leaves all destinations. The keys keep their positions for later.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| PGM is lit, but no sound comes out. | The input is not TAP MXL FLOW, or CH ON is out. | Set the input list, pick a flow and push CH ON. |
+| SENS and the fader do not change the level. | The module makes routes and does not process sound. | Set the level at the sender, or on a channel of the FADERS bucket. |
+
+#### Good to know
+
+- The strip has eight positions. Channels 6 and 7, REMOTE 1 and REMOTE 2, start with this variant.
+
+### M460A M460A Production Input Strip
+
+#### What it is for
+
+This strip routes a source to the programme, the sub groups, the aux buses, the foldback and the IFB. It is for a production desk with guests and playback.
+
+#### How it works
+
+The M460A differs from the M460 by the three bands of its equalizer: LF, MF and HF. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit. The equalizer is a picture of the unit and does not process the sound.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **PGM, SUB 1 to SUB 4** | Connect the channel to that destination, or disconnect it. PGM is the programme. |
+| 2 | **AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2** | Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter. |
+| 3 | **M460, M460A, M460M** | Turn this strip into one of the other two variants. The routes stay. |
+| 4 | **Input list** | Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route. |
+| 5 | **PICK TAP FLOW** | Selects the flow of the Audio Tap that the channel routes. |
+| 6 | **OFF, MIC, PAD, LINE** | Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket. |
+| 7 | **SENS** | Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes. |
+| 8 | **HPF** | Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here. |
+| 9 | **Ø** | Marks the polarity as reversed. It changes no sound here. |
+| 10 | **HP** | Marks the high-pass filter as on. It changes no sound here. |
+| 11 | **EQ** | Puts the equalizer in or out on the face. It changes no sound here. |
+| 12 | **LF, MF and HF** | Show three bands of ±12 dB: a shelf at 100 Hz, a bell at 2.8 kHz and a shelf at 9.5 kHz. They change no sound here. |
+| 13 | **SEND LEVELS** | Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here. |
+| 14 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
+| 15 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
+| 16 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
+| 17 | **PFL and SOLO** | Light when you push them. They change no sound here. |
+| 18 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 19 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+
+#### How to give a guest a foldback of the host
+
+1. Go to the strip of the host.
+2. Push FB 1 until it lights.
+3. Make sure that CH ON of the host is lit.
+4. Pick the router output of FB 1 as the source of the guest's headphones.
+
+**Result:** The guest hears the host, and the programme route does not change.
+
+#### How to name a channel
+
+1. Click the tape at the bottom.
+2. Write the name of the guest.
+3. Look at the same row of the crosspoint matrix.
+
+**Result:** The strip and the matrix show the same name.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The guest hears nothing in FB 1. | The channel is off, or the destination is muted. | Push CH ON, and look at MUTE of FB 1 on the bus master module. |
+| The equalizer makes no difference. | The strip does not process sound. | Use the equalizer of the CONSOLE EQ bucket on a console channel. |
+
+#### Good to know
+
+- GUEST A, GUEST B and PLAYBACK start with this variant.
+
+### M460M M460M Input & Equalizer Module
+
+#### What it is for
+
+This strip routes the microphones of the hosts to their destinations. It has the largest set of controls of the three variants.
+
+#### How it works
+
+The M460M has four equalizer bands and an SR key, and the other variants do not. The console sends its routes to the ROUTER of the Audio Tap, and the Tap carries the sound. A route exists when CH ON is lit, the input is TAP MXL FLOW with a flow, and a destination key is lit. The bands and SR show their positions only.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **PGM, SUB 1 to SUB 4** | Connect the channel to that destination, or disconnect it. PGM is the programme. |
+| 2 | **AUX 1 to AUX 4, FB 1, FB 2, IFB 1, IFB 2** | Do the same for the aux, foldback and IFB destinations. IFB (Interruptible Foldback) is the sound in the ear of a presenter. |
+| 3 | **M460, M460A, M460M** | Turn this strip into one of the other two variants. The routes stay. |
+| 4 | **Input list** | Selects what the channel takes. For a route, it must be TAP MXL FLOW. OFF or another input makes no route. |
+| 5 | **PICK TAP FLOW** | Selects the flow of the Audio Tap that the channel routes. |
+| 6 | **OFF, MIC, PAD, LINE** | Select the type of input. OFF takes the channel out of all routes. The other three change no sound in this bucket. |
+| 7 | **SENS** | Shows a sensitivity from −20 to +30 dB. In this bucket it changes no sound: the module only makes routes. |
+| 8 | **HPF** | Shows the frequency of a high-pass filter, 40 to 250 Hz. It changes no sound here. |
+| 9 | **Ø** | Marks the polarity as reversed. It changes no sound here. |
+| 10 | **HP** | Marks the high-pass filter as on. It changes no sound here. |
+| 11 | **EQ** | Puts the equalizer in or out on the face. It changes no sound here. |
+| 12 | **LF, LMF, HMF and HF** | Show four bands of ±12 dB. The lower middle band is at 600 Hz. They change no sound here. |
+| 13 | **SR** | Lights when you push it. It has no action. |
+| 14 | **SEND LEVELS** | Eight knobs, for AUX, FB and IFB: left of the centre is PRE, right is POST. A turn also makes the connection. The level itself changes no sound here. |
+| 15 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
+| 16 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
+| 17 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
+| 18 | **PFL and SOLO** | Light when you push them. They change no sound here. |
+| 19 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 20 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+
+#### How to put the host on the programme and in the ear of a remote
+
+1. Select TAP MXL FLOW and pick the flow of the microphone.
+2. Push PGM and IFB 1 until they light.
+3. Push CH ON until it lights.
+
+**Result:** The host is on the programme output and on the IFB 1 output.
+
+#### How to change a strip to another variant
+
+1. Push M460A or M460 at the variant keys.
+2. Look at the equalizer part of the strip.
+
+**Result:** The strip shows the other controls. Its flow and its routes stay.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The host is not on the programme. | The input list still shows a test signal or MIC INPUT. | Select TAP MXL FLOW. Then pick the flow of the microphone. |
+| HMF turns, but you hear no change. | The bands have no effect on a routed flow. | Use a channel of the FADERS bucket when you need an equalizer. |
+
+#### Good to know
+
+- HOST 1, HOST 2 and STINGERS start with this variant.
+
+### M460-MX M460 Crosspoint Router Matrix
+
+#### What it is for
+
+The matrix shows all the routes of the eight channels at one time. Use it to make or remove a route with one push, and to change the whole set with a preset or a memory.
+
+#### How it works
+
+Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The Audio Tap gets each change and routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **BROADCAST** | Sets a start routing for a broadcast. |
+| 2 | **MIX-MINUS** | Sends all channels but CH 5 to IFB 1, and all channels but CH 6 to IFB 2. Thus a remote guest does not hear the own voice. |
+| 3 | **1:1 DIRECT** | Sends each channel to one destination of its own: CH 1 to SUB 1, up to CH 8 to AUX 4. |
+| 4 | **ALL PGM** | Sends all channels to the programme. |
+| 5 | **CLEAR** | Removes all connections. |
+| 6 | **MEM A to MEM D** | Bring back a stored set of strips and destinations. A memory with contents is lit. |
+| 7 | **STO** | Stores the present set in the memory beside it. |
+| 8 | **UNDO** | Takes back the last change, 40 steps at most. Control + Z does the same. |
+| 9 | **XPT counter** | Shows how many crosspoints are on. |
+| 10 | **Row heads** | Show the number, the name and the variant of the channel, with a lamp. |
+| 11 | **Crosspoint keys** | Connect or disconnect a channel and a destination. A key shows ON, or P (before the fader) or F (after the fader) for a send. |
+
+#### How to send clean returns to two remote guests
+
+1. Put the first guest on CH 5 and the second on CH 6.
+2. Push MIX-MINUS.
+3. Send the router output of IFB 1 to the first guest.
+4. Select a router output for IFB 2 on the bus master module.
+5. Send that output to the second guest.
+
+**Result:** Each guest hears all channels but the own one.
+
+#### How to keep a routing and bring it back
+
+1. Make the routes that you need.
+2. Push STO beside MEM A.
+3. Make sure that MEM A is lit.
+4. Push MEM A when you need the routes again.
+
+**Result:** The strips and destinations are as they were when you pushed STO.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| All routes changed with one push. | Somebody pushed a preset key. | Push UNDO until the routes are back. |
+| A crosspoint is lit, but the output is silent. | The channel is off or has no flow, or the destination is muted. | Look at CH ON, at PICK TAP FLOW and at MUTE. |
+| The outputs of the ROUTER changed when you opened this bucket. | The module sends its complete routing for router outputs 1 to 12 when it starts. | Set the RTR lists of the destinations to LOCAL when you use the ROUTER by itself. |
+
+#### Good to know
+
+- Router outputs 1 to 12 belong to this module while its destinations use them.
+
+### M460-BUS M460 Bus, Aux, Foldback & IFB Master
+
+#### What it is for
+
+This module has a card for each of the thirteen destinations. Use it to select the router output of a destination and to mute the destination.
+
+#### How it works
+
+A destination collects the flows of all its crosspoints and sends them to one output of the ROUTER, RTR 1 to RTR 12. MUTE takes all inputs away from that output. The other controls belong to the monitoring of the unit. In this bucket they keep their positions, but the meters rest and the levels change no sound.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **CONTROL ROOM meter** | Stays at rest in this bucket. |
+| 2 | **Status line** | Shows what the control room part listens to. |
+| 3 | **MON LVL** | Shows the level of the monitor. It changes no sound here. |
+| 4 | **TB LVL** | Shows the level of the talkback. It starts at 80 % and changes no sound here. |
+| 5 | **DIM -18** | Lights when you push it. It changes no sound here. |
+| 6 | **TB → FB 1/2** | Lights when you push it. It changes no sound here. |
+| 7 | **CLEAR PFL/AFL** | Puts out all the PFL and AFL keys. |
+| 8 | **IN counter** | Shows how many channels go to the destination. |
+| 9 | **LEVEL** | Shows the level of the destination. It changes no sound here. A double-click sets the start value. |
+| 10 | **AFL** | Lights when you push it. It changes no sound here. |
+| 11 | **MUTE** | Takes all inputs away from the router output of the destination. |
+| 12 | **RTR list** | Selects the router output of the destination: LOCAL (none) or RTR 1 to RTR 12. PGM starts on RTR 1, IFB 1 on RTR 12 and IFB 2 on LOCAL. |
+| 13 | **INTERRUPT** | Shows TALKING while it is in. It stays in until you push it again, and changes no sound here. |
+| 14 | **-12, -18, -24, CUT** | Select how far the programme goes down in an interrupt. They start at −18 dB and change no sound here. |
+
+#### How to take a destination to a router output
+
+1. Find the card of the destination.
+2. Select a free RTR number in its list.
+3. Make sure that MUTE is dark.
+4. Look at the IN counter: it must show 1 or more.
+5. Open the ROUTER bucket and listen to that output.
+
+**Result:** The output carries all the channels of the destination.
+
+#### How to silence one destination
+
+1. Push MUTE on its card.
+2. Make sure that the key is lit.
+
+**Result:** The router output has no input. The crosspoints stay as they are.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| IFB 2 has crosspoints, but no output has its sound. | IFB 2 starts on LOCAL. | Select a free RTR number in its list. |
+| Two destinations come out of one output. | They have the same RTR number. | Give each destination its own number. |
+| INTERRUPT is lit, but the talkback is not heard. | The interrupt has no effect on a routed flow. | Use an IFB module of the COMS buckets for a talkback into an ear. |
+<!-- /made:manual -->
+
 ## How to use
 
 <!-- made:use -->
