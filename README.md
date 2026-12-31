@@ -222,7 +222,7 @@ The matrix shows all the routes of the eight channels at one time. Use it to mak
 
 #### How it works
 
-Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The Audio Tap gets each change and routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.
+Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The console sends the routes to the Audio Tap from its start, also when this bucket is not open. The Tap routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.
 
 #### On the face
 
@@ -265,7 +265,8 @@ Each row is a channel and each column is one of the thirteen destinations. A lit
 |---|---|---|
 | All routes changed with one push. | Somebody pushed a preset key. | Push UNDO until the routes are back. |
 | A crosspoint is lit, but the output is silent. | The channel is off or has no flow, or the destination is muted. | Look at CH ON, at PICK TAP FLOW and at MUTE. |
-| The outputs of the ROUTER changed when you opened this bucket. | The module sends its complete routing for router outputs 1 to 12 when it starts. | Set the RTR lists of the destinations to LOCAL when you use the ROUTER by itself. |
+| The outputs of the ROUTER changed when the console started. | The M460 sends its complete routing for router outputs 1 to 12 when the console starts and when the Tap comes back. | Set the RTR lists of the destinations to LOCAL when you use the ROUTER by itself. |
+| A route made on the ROUTER is lost after a restart. | The routes of the M460 replace it, because its destination has that RTR number. | Set the RTR list of that destination to LOCAL. |
 
 #### Good to know
 

@@ -538,7 +538,7 @@
       "model": "M460-MX",
       "name": "M460 Crosspoint Router Matrix",
       "purpose": "The matrix shows all the routes of the eight channels at one time. Use it to make or remove a route with one push, and to change the whole set with a preset or a memory.",
-      "works": "Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The Audio Tap gets each change and routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.",
+      "works": "Each row is a channel and each column is one of the thirteen destinations. A lit crosspoint is a connection. The console sends the routes to the Audio Tap from its start, also when this bucket is not open. The Tap routes the picked flows to the router outputs. The keys of the strips and this matrix show the same routes. The browser keeps the routes, the memories and the names.",
       "controls": [
         {
           "name": "BROADCAST",
@@ -653,9 +653,14 @@
           "remedy": "Look at CH ON, at PICK TAP FLOW and at MUTE."
         },
         {
-          "sign": "The outputs of the ROUTER changed when you opened this bucket.",
-          "cause": "The module sends its complete routing for router outputs 1 to 12 when it starts.",
+          "sign": "The outputs of the ROUTER changed when the console started.",
+          "cause": "The M460 sends its complete routing for router outputs 1 to 12 when the console starts and when the Tap comes back.",
           "remedy": "Set the RTR lists of the destinations to LOCAL when you use the ROUTER by itself."
+        },
+        {
+          "sign": "A route made on the ROUTER is lost after a restart.",
+          "cause": "The routes of the M460 replace it, because its destination has that RTR number.",
+          "remedy": "Set the RTR list of that destination to LOCAL."
         }
       ],
       "notes": [

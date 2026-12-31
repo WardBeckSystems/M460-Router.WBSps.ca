@@ -181,3 +181,46 @@ test('Audio Tap router payload mirrors live channels into mapped router outputs'
   assert.ok(interruptibleCommand);
   assert.deepEqual(interruptibleCommand.inputs, ['wbs-flow-host-1']);
 });
+
+test('the routes go to the Tap from the start, again after a refusal, and all again when the Tap comes back', async () => {
+  const kept = new Map(), sent = [], timers = [];
+  let tapRuns = true, refuse = 3;
+  globalThis.localStorage = { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value) };
+  globalThis.window = Object.assign(new EventTarget(), { setInterval: (call) => timers.push(call), clearInterval: () => {} });
+  globalThis.fetch = async (address, options) => {
+    if (!tapRuns) throw new Error('no Tap');
+    if (options?.method !== 'POST') return { ok: true, json: async () => ({ flows: [] }) };
+    const command = JSON.parse(options.body), ok = command.out !== refuse;
+    sent.push(command.out);
+    return { ok };
+  };
+  const settle = () => new Promise((wake) => setTimeout(wake, 20));
+  const probe = async () => { sent.length = 0; timers.forEach((call) => call()); await settle(); return [...sent]; };
+  const { startRackRouting } = await import('../web/rack-routing.ts');
+  const { STORAGE_KEY } = await import('../web/state.ts');
+
+  const routing = startRackRouting('http://tap');
+  assert.equal(startRackRouting('http://tap'), routing, 'one routing for the page');
+  await settle();
+  assert.deepEqual(sent, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'all outputs, and no bucket is open');
+  assert.deepEqual(await probe(), [3], 'only the refused route again');
+  refuse = 0;
+  assert.deepEqual(await probe(), [3]);
+  assert.deepEqual(await probe(), [], 'nothing changed: nothing sent');
+  tapRuns = false;
+  await probe();
+  tapRuns = true;
+  assert.equal((await probe()).length, 12, 'the Tap came back: all routes');
+
+  // another window connects a flow to output 1
+  const other = JSON.parse(kept.get(STORAGE_KEY));
+  other.channels[0].tapFlowIdentifier = 'flow-of-the-other-window';
+  other.channels[0].channelOn = true;
+  other.channels[0].inputMode = 'MIC';
+  other.channels[0].busAssignments[other.destinations[0].identifier] = true;
+  kept.set(STORAGE_KEY, JSON.stringify(other));
+  sent.length = 0;
+  window.dispatchEvent(Object.assign(new Event('storage'), { key: STORAGE_KEY, newValue: 'changed' }));
+  await settle();
+  assert.ok(sent.includes(1), 'the change of the other window is this routing too');
+});

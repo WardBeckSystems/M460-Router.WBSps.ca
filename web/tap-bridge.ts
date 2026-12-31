@@ -124,11 +124,13 @@ export class TapRouterBridge {
       if (this.lastSentPayloads.get(command.out) === serialised) continue;
       this.lastSentPayloads.set(command.out, serialised);
       try {
-        await fetch(`${this.baseAddress}/api/router`, {
+        const response = await fetch(`${this.baseAddress}/api/router`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: serialised,
         });
+        // a refused route is not sent: the next probe, 5 seconds later, sends it again
+        if (!response.ok && this.lastSentPayloads.get(command.out) === serialised) this.lastSentPayloads.delete(command.out);
       } catch {
         this.markOffline('TAP LINK LOST');
         return;
@@ -139,6 +141,7 @@ export class TapRouterBridge {
   private markOffline(reason: string): void {
     const changed = this.online || this.lastSyncText !== reason;
     this.online = false;
+    this.lastSentPayloads.clear(); // a Tap that comes back can have lost its routes: all are sent again
     this.lastSyncText = reason;
     if (changed) this.emit();
   }
