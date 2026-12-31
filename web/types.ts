@@ -83,6 +83,8 @@ export interface ChannelStripState {
   readonly channelOn: boolean;
   readonly beforeFaderListen: boolean;
   readonly soloActive: boolean;
+  /** AFL (after-fader listen) of this channel, in the browser DSP (digital signal processing) engine. */
+  readonly afterFaderListen: boolean;
   readonly busAssignments: Readonly<Record<DestinationIdentifier, boolean>>;
   readonly sendControls: Readonly<Record<DestinationIdentifier, SendControl>>;
 }

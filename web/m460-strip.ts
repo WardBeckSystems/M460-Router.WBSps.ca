@@ -202,12 +202,30 @@ function renderSendSection(channel: ChannelStripState, channelIndex: number): st
     </div>`;
 }
 
+/** Why the listen keys do nothing in the XTM (Ward-Beck XTM console) rack: there this console makes routes only, and hears nothing. */
+const NOT_ACTING = 'Not acting: this M460 makes routes only. PFL, AFL and SOLO that act on sound are on the FADERS';
+
+/**
+ * Gives the PFL (pre-fader listen), AFL (after-fader listen) and SOLO keys of a strip. They act in the browser DSP
+ * (digital signal processing) engine of the standalone page. In the XTM's rack (`listenActs` false) they are dead and
+ * unlit, and say so.
+ */
+function listenKeys(channel: ChannelStripState, channelIndex: number, listenActs: boolean): string {
+  const key = (action: string, label: string, lit: boolean, colour: string, title: string) =>
+    `<button type="button" class="m460-cue-key${listenActs && lit ? ` lit-${colour}` : ''}" data-action="${action}" data-channel="${channelIndex}"
+      aria-pressed="${listenActs && lit}" title="${listenActs ? title : NOT_ACTING}"${listenActs ? '' : ' disabled'}>${label}</button>`;
+  return `<div class="m460-transport-keys">
+          ${key('toggle-pfl', 'PFL', channel.beforeFaderListen, 'amber', 'Pre-Fader Listen to monitor bus')}
+          ${key('toggle-channel-afl', 'AFL', channel.afterFaderListen, 'amber', 'After-Fader Listen to monitor bus')}
+          ${key('toggle-solo', 'SOLO', channel.soloActive, 'blue', 'Solo in place')}
+        </div>${listenActs ? '' : `<small class="m460-not-acting" title="${NOT_ACTING}">PFL · AFL · SOLO: NOT ACTING</small>`}`;
+}
+
 /** Renders one complete vertical Ward-Beck M460 / M460A / M460M channel strip column. */
 export function renderChannelStrip(
   channel: ChannelStripState,
   channelIndex: number,
-  tapFlows: readonly TapFlowSummary[]
-): string {
+  tapFlows: readonly TapFlowSummary[], listenActs: boolean): string {
   const variantButtons = VARIANT_CHOICES.map(
     (variant) => `
       <button type="button" class="m460-variant-key${channel.variant === variant ? ' active' : ''}"
@@ -345,16 +363,7 @@ export function renderChannelStrip(
           </div>
         </div>
 
-        <div class="m460-transport-keys">
-          <button type="button" class="m460-cue-key${channel.beforeFaderListen ? ' lit-amber' : ''}"
-            data-action="toggle-pfl" data-channel="${channelIndex}"
-            aria-pressed="${channel.beforeFaderListen ? 'true' : 'false'}"
-            title="Pre-Fader Listen to monitor bus">PFL</button>
-          <button type="button" class="m460-cue-key${channel.soloActive ? ' lit-blue' : ''}"
-            data-action="toggle-solo" data-channel="${channelIndex}"
-            aria-pressed="${channel.soloActive ? 'true' : 'false'}"
-            title="Solo in place">SOLO</button>
-        </div>
+        ${listenKeys(channel, channelIndex, listenActs)}
 
         <button type="button" class="m460-chon-key${channel.channelOn ? ' lit' : ''}"
           data-action="toggle-channel-on" data-channel="${channelIndex}"

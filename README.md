@@ -380,7 +380,9 @@ Controls:
 
 - **Knobs:** drag up or down, or use the mouse wheel or the arrow keys. Hold Shift for fine steps with the mouse.
 - **Double-click a knob:** set the default value. On a send knob, change between PRE and POST.
-- **PFL** (pre-fader listen) and **SOLO** on a strip. **AFL** on a master. **CLEAR PFL/AFL** puts them all off.
+- **PFL** (pre-fader listen), **AFL** (after-fader listen) and **SOLO** on a strip. **AFL** on a master. **CLEAR PFL/AFL** puts them all off.
+  They act in the standalone page only. In the XTM's rack this console makes routes only and hears nothing: there the
+  keys are dead and say NOT ACTING. The PFL, AFL and SOLO of the console that mixes are on the FADERS.
 - **INTERRUPT** on an IFB master latches. It lowers the programme feed by `-12`, `-18`, `-24` dB or `CUT`.
 - **TB → FB 1/2** sends the talkback to the two foldback buses. The talkback is a test tone, not a microphone.
 - **Presets:** BROADCAST, MIX-MINUS, 1:1 DIRECT, ALL PGM, CLEAR.
