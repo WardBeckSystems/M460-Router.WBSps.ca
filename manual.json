@@ -114,11 +114,16 @@
           ]
         },
         {
-          "name": "PFL and SOLO",
-          "does": "Light when you push them. They change no sound here.",
+          "name": "PFL, AFL and SOLO",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
           "match": [
-            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]
+        },
+        {
+          "name": "Circuit board routing",
+          "where": "On the circuit board: hold the model number for 0.6 s",
+          "does": "Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32."
         },
         {
           "name": "CH ON",
@@ -292,11 +297,16 @@
           ]
         },
         {
-          "name": "PFL and SOLO",
-          "does": "Light when you push them. They change no sound here.",
+          "name": "PFL, AFL and SOLO",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
           "match": [
-            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]
+        },
+        {
+          "name": "Circuit board routing",
+          "where": "On the circuit board: hold the model number for 0.6 s",
+          "does": "Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32."
         },
         {
           "name": "CH ON",
@@ -478,11 +488,16 @@
           ]
         },
         {
-          "name": "PFL and SOLO",
-          "does": "Light when you push them. They change no sound here.",
+          "name": "PFL, AFL and SOLO",
+          "does": "Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead.",
           "match": [
-            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-solo\"]"
+            "[data-action=\"toggle-pfl\"], [data-action=\"toggle-channel-afl\"], [data-action=\"toggle-solo\"]"
           ]
+        },
+        {
+          "name": "Circuit board routing",
+          "where": "On the circuit board: hold the model number for 0.6 s",
+          "does": "Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32."
         },
         {
           "name": "CH ON",

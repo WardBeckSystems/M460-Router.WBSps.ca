@@ -60,9 +60,10 @@ The M460 is the plain variant: it has no equalizer, and shows PREAMP ONLY. The c
 | 13 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
 | 14 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
 | 15 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
-| 16 | **PFL and SOLO** | Light when you push them. They change no sound here. |
-| 17 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
-| 18 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+| 16 | **PFL, AFL and SOLO** | Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. |
+| 17 | **Circuit board routing** | On the circuit board: hold the model number for 0.6 s. Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32. |
+| 18 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 19 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
 
 #### How to send a remote line to the programme
 
@@ -121,9 +122,10 @@ The M460A differs from the M460 by the three bands of its equalizer: LF, MF and 
 | 14 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
 | 15 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
 | 16 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
-| 17 | **PFL and SOLO** | Light when you push them. They change no sound here. |
-| 18 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
-| 19 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+| 17 | **PFL, AFL and SOLO** | Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. |
+| 18 | **Circuit board routing** | On the circuit board: hold the model number for 0.6 s. Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32. |
+| 19 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 20 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
 
 #### How to give a guest a foldback of the host
 
@@ -184,9 +186,10 @@ The M460M has four equalizer bands and an SR key, and the other variants do not.
 | 15 | **PAN** | The knob shows the place from left to right, and its key puts it in or out. They change no sound here. |
 | 16 | **Meter** | Stays at rest in this bucket, because the sound does not pass through the module. |
 | 17 | **Fader** | Shows a level from off to +10 dB. It changes no sound here. |
-| 18 | **PFL and SOLO** | Light when you push them. They change no sound here. |
-| 19 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
-| 20 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
+| 18 | **PFL, AFL and SOLO** | Change no sound here: PFL, AFL and SOLO that act on sound are on the FADERS. In the console these keys are dead. |
+| 19 | **Circuit board routing** | On the circuit board: hold the model number for 0.6 s. Shows the routes of this strip, the presets and the multitrack outs TRACK 1 to TRACK 32. |
+| 20 | **CH ON** | Puts the channel in all its routes, or takes it out. Channels 1, 3, 5 and 7 start on. |
+| 21 | **Tape** | Holds the name of the channel, 10 characters at most. The crosspoint matrix shows the same name. |
 
 #### How to put the host on the programme and in the ear of a remote
 
