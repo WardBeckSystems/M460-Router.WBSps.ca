@@ -12,7 +12,7 @@ import './m460-router.css';
 import { M460AudioEngine } from './audio-engine.ts';
 import { bindRotaryKnobs, updateAnalogMeterElement } from './controls.ts';
 import { applyStripKnobAdjustment, renderChannelStrip } from './m460-strip.ts';
-import { applyMasterKnobAdjustment, renderMasterBuses } from './master-buses.ts';
+import { applyMasterKnobAdjustment, rackClearKey, renderMasterBuses } from './master-buses.ts';
 import { renderRouterMatrix } from './router-matrix.ts';
 import {
   ConsoleStore,
@@ -54,7 +54,16 @@ export interface MountedM460Router {
  * rack has no browser engine (no tones, no noise, no microphone) and no needle moves that the Tap did not measure. The
  * standalone page keeps its engine.
  */
-export interface MountOptions { readonly rack?: { readonly tapBase: string } }
+export interface MountOptions { readonly rack?: { readonly tapBase: string; readonly listenKeys?: ConsoleListenKeys } }
+
+/**
+ * The listen keys of the console, as the console hands them to the rack (XTM issue 404). `lit` gives the words for what
+ * is lit (`PFL 3, 7; SOLO 12`), or '' for nothing. `clear` is SOLO CLEAR: it gives false when the Tap did not take it.
+ * `onChange` calls the listener when a key of the console changed.
+ *
+ * Why: this module must still build alone, so it does not import the client of the console.
+ */
+export interface ConsoleListenKeys { lit(): string; clear(): Promise<boolean>; onChange(listener: () => void): void }
 
 /** The words at the foot of each rack module (what it does). */
 const RACK_DOES: Record<string, string> = { M460: 'M460 INPUT', M460A: 'M460A INPUT', M460M: 'M460M INPUT/EQ' };
@@ -111,7 +120,7 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
       const strips = state.channels
         .map((channel, index) => rackModule(channel.variant, 2, RACK_DOES[channel.variant] ?? 'INPUT', renderChannelStrip(channel, index, tapSnapshot.flows, !rack), 'm460-rack-strip'))
         .join('');
-      container.innerHTML = `<div class="wbs-bay m460-rack-bay" data-view="split">${strips}${rackModule('M460-MX', 5, 'ROUTER MATRIX', renderRouterMatrix(state, store.canUndo()), 'm460-rack-matrix')}${rackModule('M460-BUS', 5, 'BUS & IFB MASTER', renderMasterBuses(state, !rack), 'm460-rack-master')}</div>`;
+      container.innerHTML = `<div class="wbs-bay m460-rack-bay" data-view="split">${strips}${rackModule('M460-MX', 5, 'ROUTER MATRIX', renderRouterMatrix(state, store.canUndo()), 'm460-rack-matrix')}${rackModule('M460-BUS', 5, 'BUS & IFB MASTER', renderMasterBuses(state, false, rackClearKey(rack.listenKeys ? rack.listenKeys.lit() : null)), 'm460-rack-master')}</div>`;
       return;
     }
 
@@ -165,6 +174,7 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
     // what the strips have at the start: the track feeds then follow each change (m460-circuit.ts)
     void import('./m460-circuit.ts').then((circuit) => circuit.syncTrackFeeds(rack.tapBase, store.getState().channels));
     shareBoards(container, store, tapBridge, rack.tapBase);
+    rack.listenKeys?.onChange(() => renderAll());
   }
   const unsubscribeTap = tapBridge.subscribe(() => {
     renderAll();
@@ -390,6 +400,12 @@ export function mountM460Router(container: HTMLElement, options: MountOptions = 
 
     if (action === 'toggle-tb-foldback') {
       store.update((state) => ({ ...state, talkbackToFoldback: !state.talkbackToFoldback }), false);
+      return;
+    }
+
+    if (action === 'clear-listen' && rack) {
+      // In the console the key is a door to the one SOLO CLEAR: no step for UNDO here, and the lamp follows the Tap.
+      void rack.listenKeys?.clear().then(renderAll);
       return;
     }
 
