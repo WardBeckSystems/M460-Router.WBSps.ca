@@ -101,8 +101,24 @@ function renderDestinationCard(master: DestinationMasterState, assignedChannels:
     </div>`;
 }
 
+/** The clear key of the standalone page: it clears the listen keys of this page's own console. */
+const STANDALONE_CLEAR_KEY = '<button type="button" class="m460-toolbar-key" data-action="clear-listen">CLEAR PFL/AFL</button>';
+
+/**
+ * Gives the SOLO CLEAR key of the M460 in the console (XTM (Ward-Beck XTM console) issue 404). `words`: what is lit in
+ * the console, as the console names it (`PFL 3, 7; SOLO 12`), '' for nothing, or null when the console gave the rack
+ * no listen keys: the key is then dead and says why.
+ *
+ * Why: the key is a door to the one SOLO CLEAR of the console, so it is lit from the console and never from this page.
+ */
+export function rackClearKey(words: string | null): string {
+  if (words === null) return '<button type="button" class="m460-toolbar-key" data-action="clear-listen" disabled title="SOLO CLEAR: the console gave this rack no listen keys">SOLO CLEAR</button>';
+  const name = words ? `SOLO CLEAR: ${words}` : 'SOLO CLEAR: no SOLO, PFL or AFL is on';
+  return `<button type="button" class="m460-toolbar-key${words ? ' lit-amber' : ''}" data-action="clear-listen" aria-label="${escapeMarkup(name)}" title="${escapeMarkup(name)}">SOLO CLEAR</button>`;
+}
+
 /** Renders the complete M460-BUS master output, control-room monitor, and talkback module. */
-export function renderMasterBuses(state: ConsoleState, listenActs: boolean): string {
+export function renderMasterBuses(state: ConsoleState, listenActs: boolean, clearKey: string = STANDALONE_CLEAR_KEY): string {
   const sections = GROUP_SECTIONS.map((section) => {
     const cards = state.destinations
       .filter((master) => master.group === section.group)
@@ -171,7 +187,7 @@ export function renderMasterBuses(state: ConsoleState, listenActs: boolean): str
             data-action="toggle-monitor-dim" aria-pressed="${state.monitorDimmed ? 'true' : 'false'}">DIM -18</button>
           <button type="button" class="m460-toolbar-key${state.talkbackToFoldback ? ' lit-red' : ''}"
             data-action="toggle-tb-foldback" aria-pressed="${state.talkbackToFoldback ? 'true' : 'false'}">TB &rarr; FB 1/2</button>
-          <button type="button" class="m460-toolbar-key" data-action="clear-listen">CLEAR PFL/AFL</button>
+          ${clearKey}
         </div>
       </div>
 

@@ -295,7 +295,7 @@ A destination collects the flows of all its crosspoints and sends them to one ou
 | 4 | **TB LVL** | Shows the level of the talkback. It starts at 80 % and changes no sound here. |
 | 5 | **DIM -18** | Lights when you push it. It changes no sound here. |
 | 6 | **TB → FB 1/2** | Lights when you push it. It changes no sound here. |
-| 7 | **CLEAR PFL/AFL** | Puts out all the PFL and AFL keys. |
+| 7 | **CLEAR PFL/AFL** | Puts out all the PFL and AFL keys. In the console the key reads SOLO CLEAR. It is lit while a SOLO, a PFL or an AFL of the console is on, and one press puts them all out. |
 | 8 | **IN counter** | Shows how many channels go to the destination. |
 | 9 | **LEVEL** | Shows the level of the destination. It changes no sound here. A double-click sets the start value. |
 | 10 | **AFL** | Lights when you push it. It changes no sound here. |

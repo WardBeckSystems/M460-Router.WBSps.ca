@@ -732,7 +732,7 @@
         },
         {
           "name": "CLEAR PFL/AFL",
-          "does": "Puts out all the PFL and AFL keys.",
+          "does": "Puts out all the PFL and AFL keys. In the console the key reads SOLO CLEAR. It is lit while a SOLO, a PFL or an AFL of the console is on, and one press puts them all out.",
           "match": [
             "[data-action=\"clear-listen\"]"
           ]
